@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c78">
-<title>British Tennis Players</title>
+<meta name="description" content="Track British professional tennis players, world rankings and upcoming ATP, Challenger, WTA and ITF tournament entries in one place.">
+<meta name="robots" content="index,follow">
+<title>British Tennis Players | Rankings & Tournament Schedule</title>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
@@ -704,6 +706,27 @@ footer {
     font-size:.82rem;
   }
 }
+
+
+/* Publisher content and site navigation */
+.site-nav { background:#fff; border-bottom:1px solid var(--line); }
+.site-nav-inner { max-width:1260px; margin:0 auto; padding:11px 18px; display:flex; flex-wrap:wrap; gap:9px 20px; }
+.site-nav a { color:var(--blue); font-size:.9rem; font-weight:750; text-decoration:none; }
+.site-nav a:hover { text-decoration:underline; }
+.publisher-content { max-width:1260px; margin:28px auto 42px; padding:0 18px; }
+.content-card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(20px,3vw,30px); margin:18px 0; box-shadow:0 5px 18px rgba(14,48,103,.045); }
+.content-card h2 { color:var(--navy); font-size:1.45rem; letter-spacing:-.025em; margin:0 0 12px; }
+.content-card h3 { color:var(--navy); font-size:1.08rem; margin:20px 0 7px; }
+.content-card p,.content-card li { color:#39475d; line-height:1.75; }
+.content-card p:last-child { margin-bottom:0; }
+.content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.content-grid .content-card { margin:0; }
+.content-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
+.content-links a { display:inline-block; color:#fff; background:var(--blue); border-radius:9px; padding:10px 14px; text-decoration:none; font-weight:750; }
+.small-note { color:var(--muted)!important; font-size:.88rem; }
+footer { padding:24px 18px 34px; color:var(--muted); font-size:.88rem; text-align:center; }
+footer a { color:var(--blue); text-decoration:none; margin:0 7px; }
+@media(max-width:700px) { .content-grid { grid-template-columns:1fr; } .site-nav-inner { gap:10px 15px; } }
 </style>
 </head>
 
@@ -716,6 +739,17 @@ footer {
     <p>Rankings and tournament entries for British players across the professional tours.</p>
   </div>
 </header>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+    <a href="index.html">Player rankings & schedule</a>
+    <a href="about.html">About</a>
+    <a href="methodology.html">Data methodology</a>
+    <a href="british-tennis-guide.html">British tennis guide</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</nav>
 
 <div class="creator-banner" role="complementary" aria-label="Website creator">
   <div class="creator-banner-inner">
@@ -749,7 +783,7 @@ footer {
   <div class="intro">
     <div>
       <h2 id="heading">Men's player summary</h2>
-      <p class="subtext muted">Player rankings and tournament schedules for the next three weeks.</p>
+      <p class="subtext muted">Explore the latest snapshot of rankings and tournament entries for selected British players competing on the professional tours. Use the filters below to compare players and follow their upcoming events.</p>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <button type="button" class="about-button" id="aboutOpen" aria-haspopup="dialog" aria-controls="aboutDialog">
@@ -821,10 +855,34 @@ footer {
       </table>
     </div>
     <div id="empty" class="empty" hidden>No matching players found, or no data has been added for this category yet.</div>
+    <noscript><p class="small-note" style="padding:18px">The interactive rankings and tournament schedule need JavaScript to display. You can still read about the project, its data methodology and how to follow British players using the links below.</p></noscript>
   </section>
 </main>
 
-<footer>© 2026 British Tennis Players · Independent fan-run project</footer>
+<section class="publisher-content" aria-label="About the rankings and schedule">
+  <div class="content-card">
+    <h2>Following British tennis beyond the headlines</h2>
+    <p>British Tennis Players is an independent project designed to make it easier to follow British players across the professional tennis tours. National headlines often focus on a small number of leading names, while many other British players compete week after week on the ATP Challenger Tour and the ITF World Tennis Tour. This tracker brings selected players and their upcoming tournament entries together in one searchable place.</p>
+    <p>The table is intended as a practical overview, not an official ranking list or a live scoring service. It combines a ranking snapshot with tournament information for this week and the following two weeks. You can switch between the men's and women's lists, search for a player or event, filter by ranking band, change the sort order and view the schedule one week at a time.</p>
+    <p>Use the schedule to see where players are listed to compete, compare the range of events represented and identify names you may want to follow. An entry is not a guarantee that a player will compete: withdrawals, qualifying outcomes, alternates and late schedule changes can all affect participation. Always check the tournament organiser or relevant tour for confirmation before relying on an entry.</p>
+  </div>
+  <div class="content-grid">
+    <article class="content-card">
+      <h2>What the tracker covers</h2>
+      <p>The men's section focuses on ATP Tour and ATP Challenger events, including qualifying where shown. The women's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above, including qualifying where shown. The coverage rules are explained in more detail on the data methodology page.</p>
+      <p>The player list is curated for this project and is not intended to represent every British professional player. Absence from the table should not be taken to mean that a player is inactive or has stopped competing.</p>
+      <div class="content-links"><a href="methodology.html">How the data works</a></div>
+    </article>
+    <article class="content-card">
+      <h2>Independent and unaffiliated</h2>
+      <p>British Tennis Players is a fan-run information project. It is not affiliated with, endorsed by or operated by the Lawn Tennis Association, the ATP, the WTA, the ITF or any tournament organiser. Tour names and event names are used to describe the competitions covered.</p>
+      <p>Rankings and tournament entries can change. The information is provided as a convenient guide and should be checked against official sources for the most up-to-date details.</p>
+      <div class="content-links"><a href="about.html">About this project</a><a href="contact.html">Send feedback</a></div>
+    </article>
+  </div>
+</section>
+
+<footer>© 2026 British Tennis Players · Independent fan-run project<br><a href="about.html">About</a><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></footer>
 
 <script>
 (function () {

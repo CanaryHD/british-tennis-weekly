@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://britishtennisplayers.netlify.app/sitemap.xml
