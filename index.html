@@ -1,42 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c78">
-<meta name="description" content="Track British professional tennis players, world rankings and upcoming ATP, Challenger, WTA and ITF tournament entries in one place.">
-<meta name="robots" content="index,follow">
+
 <title>British Tennis Players | Rankings & Tournament Schedule</title>
 
+<meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
+
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://britishtennisplayers.netlify.app/">
+
+<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
 <style>
 :root {
   --navy:#071d49;
   --blue:#174ea6;
-  --orange:#d62839;
+  --red:#d62839;
   --ink:#15233a;
   --muted:#68758a;
   --line:#e1e8f2;
   --page:#f4f7fc;
-  --pale-blue:#edf3ff;
+  --pale:#edf3ff;
   --green:#14734b;
 }
 
 * { box-sizing:border-box; }
 
+html { scroll-behavior:smooth; }
+
 body {
   margin:0;
   background:linear-gradient(180deg,#eaf1fc 0,#f6f8fc 360px,#f6f8fc 100%);
   color:var(--ink);
-  font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
 header {
   position:relative;
   overflow:hidden;
   background:linear-gradient(115deg,#071d49 0%,#123d83 58%,#1c5ab2 100%);
-  padding:34px 22px 56px;
+  padding:34px 22px 48px;
   color:white;
 }
 
@@ -51,8 +59,8 @@ header:before {
   top:-190px;
 }
 
-.header-inner,main,footer {
-  max-width:1300px;
+.header-inner,main,footer,.nav-inner {
+  max-width:1260px;
   margin:0 auto;
 }
 
@@ -67,7 +75,7 @@ header:before {
   font-size:.7rem;
   font-weight:800;
   text-transform:uppercase;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 
 .logo {
@@ -78,215 +86,54 @@ header:before {
   border-radius:12px;
   background:white;
   color:#123d83;
-  box-shadow:0 5px 15px #00143755;
   font-weight:950;
+  box-shadow:0 5px 15px #00143755;
 }
 
 h1 {
-  font-size:clamp(2.1rem,5vw,3.4rem);
+  font-size:clamp(2.1rem,5vw,3.25rem);
   letter-spacing:-.055em;
-  line-height:1.1;
-  max-width:800px;
+  line-height:1.08;
   margin:0;
+  text-transform:uppercase;
+}
+
+.header-tagline {
+  margin:12px 0 0;
+  color:#bcd3ff;
+  font-size:.72rem;
+  font-weight:850;
+  letter-spacing:.17em;
 }
 
 header p {
-  max-width:650px;
+  max-width:690px;
   color:#dce7fb;
-  font-size:1.02rem;
-  line-height:1.65;
-  margin-top:14px;
-}
-
-/* Follow banner */
-
-.creator-banner {
-  padding:14px 18px;
-  background:linear-gradient(110deg,#eaf1ff 0%,#f7f9ff 52%,#fff 100%);
-  border-bottom:1px solid #dce6f5;
-}
-
-.creator-banner-inner {
-  position:relative;
-  overflow:hidden;
-  max-width:1260px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:16px 19px;
-  border:1px solid #d7e3f7;
-  border-radius:16px;
-  background:linear-gradient(115deg,#0a2456 0%,#174ea6 75%,#2163bd 100%);
-  color:#fff;
-  box-shadow:0 8px 22px rgba(14,48,103,.15);
-}
-
-.creator-banner-inner:after {
-  content:"";
-  position:absolute;
-  right:150px;
-  top:-42px;
-  width:140px;
-  height:140px;
-  border:18px solid rgba(255,255,255,.07);
-  border-radius:50%;
-  pointer-events:none;
-}
-
-.creator-icon,.donate-icon {
-  position:relative;
-  z-index:1;
-  display:grid;
-  place-items:center;
-  flex:0 0 46px;
-  height:46px;
-  border-radius:14px;
-  background:#fff;
-  color:#123c78;
-  font-size:1.35rem;
-  font-weight:900;
-  box-shadow:0 4px 12px #00143735;
-}
-
-.creator-copy {
-  position:relative;
-  z-index:1;
-  display:block;
-  min-width:0;
-}
-
-.creator-banner-inner strong,.donate-banner-inner strong {
-  display:block;
   font-size:1rem;
-  line-height:1.35;
-  letter-spacing:-.015em;
+  line-height:1.65;
+  margin:11px 0 0;
 }
 
-.creator-sub {
-  display:block;
-  color:#e0eaff;
-  font-size:.81rem;
-  margin-top:3px;
+nav {
+  background:#fff;
+  border-bottom:1px solid var(--line);
 }
 
-.creator-actions {
-  position:relative;
-  z-index:1;
-  margin-left:auto;
+.nav-inner {
+  padding:13px 18px;
   display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:9px;
   flex-wrap:wrap;
+  gap:10px 22px;
 }
 
-.creator-banner-inner .creator-actions a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
+nav a, footer a {
+  color:var(--blue);
+  font-weight:750;
   text-decoration:none;
-  font-size:.88rem;
-  font-weight:900;
-  padding:14px 18px;
-  min-width:263px;
-  min-height:54px;
-  border:1px solid #fff;
-  border-radius:15px;
-  white-space:nowrap;
-  box-shadow:0 4px 12px #00143730;
-  transition:transform .15s,background .15s;
+  font-size:.9rem;
 }
 
-.creator-banner-inner .creator-follow {
-  background:#fff;
-  color:#123c78;
-}
-
-.creator-banner-inner .creator-actions a:hover {
-  background:#edf3ff;
-  transform:translateY(-1px);
-}
-
-/* Donate banner */
-
-.donate-banner {
-  padding:0 18px 14px;
-  background:linear-gradient(110deg,#eaf1ff 0%,#f7f9ff 52%,#fff 100%);
-}
-
-.donate-banner-inner {
-  position:relative;
-  overflow:hidden;
-  max-width:1260px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:16px 19px;
-  border:1px solid #d7e3f7;
-  border-radius:16px;
-  background:linear-gradient(115deg,#0a2456 0%,#174ea6 75%,#2163bd 100%);
-  color:#fff;
-  box-shadow:0 8px 22px rgba(14,48,103,.15);
-}
-
-.donate-banner-inner:after {
-  content:"";
-  position:absolute;
-  right:150px;
-  top:-42px;
-  width:140px;
-  height:140px;
-  border:18px solid rgba(255,255,255,.07);
-  border-radius:50%;
-  pointer-events:none;
-}
-
-.donate-copy {
-  position:relative;
-  z-index:1;
-  display:block;
-  min-width:0;
-  color:#e0eaff;
-  font-size:.81rem;
-  line-height:1.45;
-}
-
-.donate-icon {
-  font-size:1.35rem;
-}
-
-.donate-button {
-  position:relative;
-  z-index:1;
-  margin-left:auto;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:14px 22px;
-  min-width:188px;
-  min-height:54px;
-  border:1px solid #fff;
-  border-radius:15px;
-  background:#fff;
-  color:#123c78;
-  text-decoration:none;
-  font-size:.88rem;
-  font-weight:900;
-  white-space:nowrap;
-  box-shadow:0 4px 12px #00143730;
-  transition:transform .15s,background .15s;
-}
-
-.donate-button:hover {
-  background:#edf3ff;
-  transform:translateY(-1px);
-}
-
-/* Main content */
+nav a:hover, footer a:hover { text-decoration:underline; }
 
 main { padding:26px 18px 42px; }
 
@@ -296,19 +143,19 @@ main { padding:26px 18px 42px; }
   align-items:end;
   gap:12px;
   flex-wrap:wrap;
-  background:#fff;
+  background:white;
   border:1px solid #e4eaf4;
   border-radius:18px;
   padding:22px 24px;
   box-shadow:0 10px 28px rgba(18,48,91,.06);
   margin-top:-8px;
-  position:relative;
 }
 
 h2 {
   font-size:1.55rem;
   letter-spacing:-.035em;
   margin:0;
+  color:var(--navy);
 }
 
 .muted { color:var(--muted); }
@@ -321,82 +168,14 @@ h2 {
 
 .about-button {
   border:1px solid #cbd9ed;
-  background:#fff;
+  background:white;
   color:#173f7b;
   border-radius:999px;
   padding:8px 13px;
   font-size:.8rem;
   font-weight:800;
-  box-shadow:0 3px 10px rgba(7,29,73,.06);
   cursor:pointer;
 }
-
-.about-button:hover {
-  background:#edf3ff;
-  border-color:#9bb9e8;
-}
-
-.about-dialog {
-  width:min(560px,calc(100% - 28px));
-  border:1px solid #dce5f2;
-  border-radius:18px;
-  padding:0;
-  color:var(--ink);
-  box-shadow:0 24px 80px rgba(4,22,55,.3);
-}
-
-.about-dialog::backdrop {
-  background:rgba(5,19,43,.62);
-  backdrop-filter:blur(3px);
-}
-
-.about-dialog-head {
-  background:linear-gradient(115deg,#071d49,#174ea6);
-  color:#fff;
-  padding:20px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-
-.about-dialog-head h2 {
-  font-size:1.25rem;
-  margin:0;
-}
-
-.about-close {
-  border:1px solid #ffffff66;
-  background:#ffffff16;
-  color:#fff;
-  border-radius:8px;
-  padding:7px 11px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.about-dialog-body {
-  padding:21px 23px;
-  line-height:1.7;
-}
-
-.about-dialog-body ul {
-  padding-left:21px;
-  margin:9px 0 14px;
-}
-
-.about-dialog-body li { margin:6px 0; }
-
-.about-footnote {
-  font-size:.82rem;
-  color:var(--muted);
-  background:#f2f6fc;
-  border-radius:9px;
-  padding:11px 13px;
-  margin-top:14px;
-}
-
-/* Controls */
 
 .controls-row {
   display:flex;
@@ -406,65 +185,53 @@ h2 {
 }
 
 button,input,select { font:inherit; }
-
 button { cursor:pointer; }
 
-button:focus-visible,input:focus-visible,select:focus-visible {
-  outline:3px solid var(--orange);
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
+  outline:3px solid var(--red);
   outline-offset:2px;
 }
 
 .nav-btn,.week-btn {
   border:1px solid #dbe3ef;
-  background:#fff;
+  background:white;
   color:#3a4b64;
   border-radius:10px;
   min-height:44px;
   padding:10px 16px;
-  box-shadow:0 2px 5px rgba(20,40,80,.025);
-  transition:transform .15s,box-shadow .15s,background .15s;
   font-size:.86rem;
   font-weight:800;
-}
-
-.nav-btn:hover,.week-btn:hover {
-  transform:translateY(-1px);
-  box-shadow:0 5px 12px rgba(20,40,80,.09);
 }
 
 .nav-btn.active {
   background:var(--navy);
   border-color:var(--navy);
-  color:#fff;
-  box-shadow:inset 0 -3px 0 var(--orange),0 5px 12px #071d4920;
+  color:white;
+  box-shadow:inset 0 -3px 0 var(--red);
 }
 
-.week-btn[aria-pressed="true"] {
+.week-btn.active {
   background:var(--blue);
   border-color:var(--blue);
-  color:#fff;
-  box-shadow:inset 0 -3px 0 var(--orange),0 4px 12px #174ea628;
+  color:white;
+  box-shadow:inset 0 -3px 0 var(--red);
 }
-
-/* Filters */
 
 .filters {
   display:grid;
   grid-template-columns:minmax(220px,1.5fr) minmax(160px,.7fr) minmax(160px,.7fr);
   gap:14px;
   padding:17px;
-  background:#fff;
+  background:white;
   border:1px solid #e2e9f3;
   border-radius:15px;
   margin:16px 0;
-  box-shadow:0 6px 20px rgba(18,48,91,.035);
 }
 
 label {
   display:block;
   font-size:.72rem;
   font-weight:850;
-  letter-spacing:.035em;
   color:#53647c;
   margin-bottom:6px;
 }
@@ -475,23 +242,14 @@ input,select {
   padding:10px 12px;
   border:1px solid #d5deeb;
   border-radius:9px;
-  background:#fff;
+  background:white;
   color:var(--ink);
   font-size:.9rem;
-  transition:border .15s,box-shadow .15s;
 }
-
-input:focus,select:focus {
-  border-color:#3975ce;
-  box-shadow:0 0 0 3px #3975ce1a;
-  outline:0;
-}
-
-/* Player table */
 
 .table-wrap {
-  background:#fff;
-  border:1px solid #e1e8f2;
+  background:white;
+  border:1px solid var(--line);
   border-radius:16px;
   overflow:hidden;
   box-shadow:0 12px 30px rgba(18,48,91,.07);
@@ -504,17 +262,13 @@ input:focus,select:focus {
   gap:10px;
   flex-wrap:wrap;
   padding:17px 19px;
-  background:linear-gradient(90deg,#fff,#f9fbff);
   border-bottom:1px solid #e5ebf4;
 }
 
-.table-title {
-  font-weight:900;
-  font-size:1rem;
-}
+.table-title { font-weight:900; }
 
 .count {
-  background:#edf3ff;
+  background:var(--pale);
   color:#28538f;
   padding:5px 9px;
   border-radius:999px;
@@ -588,145 +342,82 @@ tbody tr:last-child td { border-bottom:0; }
   color:var(--muted);
 }
 
+.publisher-content {
+  max-width:1260px;
+  margin:24px auto 38px;
+  padding:0 18px;
+}
+
+.content-card,.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(20px,3vw,30px);
+  margin:18px 0;
+  box-shadow:0 5px 18px rgba(14,48,103,.04);
+}
+
+.content-card h2,.card h2 {
+  font-size:1.4rem;
+  margin:0 0 12px;
+}
+
+.content-card h3,.card h3 {
+  color:var(--navy);
+  font-size:1.08rem;
+  margin:20px 0 7px;
+}
+
+.content-card p,.card p,.content-card li,.card li {
+  color:#39475d;
+  line-height:1.75;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.content-grid .content-card { margin:0; }
+
+.content-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+.content-links a {
+  display:inline-block;
+  color:white;
+  background:var(--blue);
+  border-radius:9px;
+  padding:10px 14px;
+  text-decoration:none;
+  font-weight:750;
+}
+
 footer {
   text-align:center;
-  color:#7a8799;
-  font-size:.78rem;
-  padding:0 18px 30px;
+  color:var(--muted);
+  font-size:.85rem;
+  padding:22px 18px 34px;
 }
 
-/* Mobile layout */
+footer a { margin:0 7px; }
+
+.page-section { display:none; }
+.page-section.active { display:block; }
 
 @media(max-width:720px) {
-  header { padding:27px 16px 48px; }
-
-  header:before {
-    width:240px;
-    height:240px;
-    right:-100px;
-    top:-120px;
-  }
-
+  header { padding:27px 16px 42px; }
   main { padding:20px 12px 30px; }
-
-  .intro {
-    padding:18px 16px;
-    border-radius:14px;
-  }
-
-  .filters {
-    grid-template-columns:1fr;
-    padding:14px;
-    border-radius:13px;
-  }
-
-  .controls-row { gap:8px; }
-
-  .nav-btn,.week-btn {
-    font-size:.82rem;
-    padding:10px 8px;
-    border-radius:9px;
-  }
-
-  .table-wrap { border-radius:13px; }
-  .table-head { padding:14px; }
+  .intro { padding:18px 16px; }
+  .filters { grid-template-columns:1fr; }
+  .content-grid { grid-template-columns:1fr; }
+  .nav-btn,.week-btn { font-size:.82rem;padding:10px 9px; }
 }
-
-@media(max-width:650px) {
-  .creator-banner { padding:11px 10px; }
-
-  .creator-banner-inner {
-    display:flex;
-    flex-wrap:wrap;
-    align-items:flex-start;
-    gap:10px;
-    padding:13px 12px;
-    border-radius:13px;
-  }
-
-  .creator-icon,.donate-icon {
-    flex:0 0 39px;
-    width:39px;
-    height:39px;
-    border-radius:11px;
-    font-size:1.15rem;
-  }
-
-  .creator-copy {
-    flex:1 1 calc(100% - 50px);
-    min-width:0;
-  }
-
-  .creator-banner-inner strong,.donate-banner-inner strong {
-    font-size:.9rem;
-  }
-
-  .creator-sub,.donate-copy { font-size:.76rem; }
-
-  .creator-actions {
-    width:100%;
-    flex:0 0 100%;
-    margin:0;
-    display:flex;
-  }
-
-  .creator-banner-inner .creator-actions a {
-    width:100%;
-    flex:1 1 100%;
-    padding:10px 12px;
-    font-size:.82rem;
-    min-height:44px;
-  }
-
-  .donate-banner { padding:0 10px 11px; }
-
-  .donate-banner-inner {
-    display:flex;
-    flex-wrap:wrap;
-    align-items:flex-start;
-    gap:10px;
-    padding:13px 12px;
-    border-radius:13px;
-  }
-
-  .donate-banner-inner .creator-copy {
-    flex:1 1 calc(100% - 50px);
-    min-width:0;
-  }
-
-  .donate-copy { line-height:1.45; }
-
-  .donate-button {
-    flex:0 0 100%;
-    width:100%;
-    min-width:0;
-    min-height:44px;
-    margin:0;
-    padding:10px 12px;
-    font-size:.82rem;
-  }
-}
-
-
-/* Publisher content and site navigation */
-.site-nav { background:#fff; border-bottom:1px solid var(--line); }
-.site-nav-inner { max-width:1260px; margin:0 auto; padding:11px 18px; display:flex; flex-wrap:wrap; gap:9px 20px; }
-.site-nav a { color:var(--blue); font-size:.9rem; font-weight:750; text-decoration:none; }
-.site-nav a:hover { text-decoration:underline; }
-.publisher-content { max-width:1260px; margin:28px auto 42px; padding:0 18px; }
-.content-card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(20px,3vw,30px); margin:18px 0; box-shadow:0 5px 18px rgba(14,48,103,.045); }
-.content-card h2 { color:var(--navy); font-size:1.45rem; letter-spacing:-.025em; margin:0 0 12px; }
-.content-card h3 { color:var(--navy); font-size:1.08rem; margin:20px 0 7px; }
-.content-card p,.content-card li { color:#39475d; line-height:1.75; }
-.content-card p:last-child { margin-bottom:0; }
-.content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-.content-grid .content-card { margin:0; }
-.content-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
-.content-links a { display:inline-block; color:#fff; background:var(--blue); border-radius:9px; padding:10px 14px; text-decoration:none; font-weight:750; }
-.small-note { color:var(--muted)!important; font-size:.88rem; }
-footer { padding:24px 18px 34px; color:var(--muted); font-size:.88rem; text-align:center; }
-footer a { color:var(--blue); text-decoration:none; margin:0 7px; }
-@media(max-width:700px) { .content-grid { grid-template-columns:1fr; } .site-nav-inner { gap:10px 15px; } }
 </style>
 </head>
 
@@ -734,411 +425,736 @@ footer a { color:var(--blue); text-decoration:none; margin:0 7px; }
 
 <header>
   <div class="header-inner">
-    <div class="eyebrow"><span class="logo">BT</span> British tennis data</div>
+    <div class="eyebrow">
+      <span class="logo">BT</span>
+      British Tennis Data
+    </div>
+
     <h1>British Tennis Players</h1>
-    <p>Rankings and tournament entries for British players across the professional tours.</p>
+
+    <div class="header-tagline">
+      INDEPENDENT TENNIS DATA PROJECT
+    </div>
+
+    <p>
+      Rankings and tournament entries for British players across the professional tours.
+    </p>
   </div>
 </header>
 
-<nav class="site-nav" aria-label="Main navigation">
-  <div class="site-nav-inner">
-    <a href="index.html">Player rankings & schedule</a>
-    <a href="about.html">About</a>
-    <a href="methodology.html">Data methodology</a>
-    <a href="british-tennis-guide.html">British tennis guide</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy.html">Privacy</a>
+<nav>
+  <div class="nav-inner">
+    <a href="#home" data-page="home">Player Tracker</a>
+    <a href="#about" data-page="about">About</a>
+    <a href="#methodology" data-page="methodology">Methodology</a>
+    <a href="#guide" data-page="guide">Tennis Guide</a>
+    <a href="#contact" data-page="contact">Contact</a>
+    <a href="#privacy" data-page="privacy">Privacy</a>
   </div>
 </nav>
 
-<div class="creator-banner" role="complementary" aria-label="Website creator">
-  <div class="creator-banner-inner">
-    <span class="creator-icon" aria-hidden="true">𝕏</span>
-    <span class="creator-copy">
-      <strong>BritishTennisUp</strong>
-      <span class="creator-sub">Follow on X for more British tennis news, rankings and updates.</span>
-    </span>
-    <div class="creator-actions">
-      <a class="creator-follow" href="https://x.com/BritishTennisUp" target="_blank" rel="noopener noreferrer">
-        Follow @BritishTennisUp <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
-</div>
+<!-- HOME / PLAYER TRACKER -->
 
-<div class="donate-banner" role="complementary" aria-label="Support the website">
-  <div class="donate-banner-inner">
-    <span class="donate-icon" aria-hidden="true">☕</span>
-    <span class="creator-copy">
-      <strong>Support This Website</strong>
-      <span class="donate-copy">Enjoying the site? Help keep it running and support future updates with a small donation.</span>
-    </span>
-    <a class="donate-button" href="https://buymeacoffee.com/britishtennisupdates" target="_blank" rel="noopener noreferrer">
-      Donate <span aria-hidden="true">↗</span>
-    </a>
-  </div>
-</div>
+<section id="home" class="page-section active">
 
 <main>
-  <div class="intro">
-    <div>
-      <h2 id="heading">Men's player summary</h2>
-      <p class="subtext muted">Explore the latest snapshot of rankings and tournament entries for selected British players competing on the professional tours. Use the filters below to compare players and follow their upcoming events.</p>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <button type="button" class="about-button" id="aboutOpen" aria-haspopup="dialog" aria-controls="aboutDialog">
-        ⓘ What is this page?
-      </button>
-    </div>
+
+<section class="intro">
+  <div>
+    <h2 id="heading">Men's three-week schedule</h2>
+    <p class="subtext muted">
+      Explore rankings and tournament entries for selected British players.
+      Switch between men's and women's tennis, search for players or events,
+      filter by ranking and view the schedule week by week.
+    </p>
+  </div>
+  <button class="about-button" onclick="showAbout()">
+    ⓘ What is this page?
+  </button>
+</section>
+
+<div class="controls-row">
+  <button class="nav-btn active" data-gender="men">Men</button>
+  <button class="nav-btn" data-gender="women">Women</button>
+</div>
+
+<div class="filters">
+  <div>
+    <label for="search">Search player or tournament</label>
+    <input id="search" type="search" placeholder="Search a player or tournament...">
   </div>
 
-  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
-    <div class="about-dialog-head">
-      <h2 id="aboutTitle">About British Tennis Players</h2>
-      <button type="button" class="about-close" id="aboutClose" aria-label="Close description">Close ✕</button>
-    </div>
-    <div class="about-dialog-body">
-      <p>This page brings together British players’ world rankings and their tournament entries for <strong>this week, next week and the following week</strong>.</p>
-      <ul>
-        <li><strong>Men:</strong> ATP Tour and ATP Challenger events only, including qualifying entries.</li>
-        <li><strong>Women:</strong> WTA Tour events and ITF World Tennis Tour events at <strong>W50 level and above</strong>, including qualifying entries.</li>
-        <li><strong>Explore the schedule:</strong> switch between Men and Women, choose a week, search for a player or tournament, filter by ranking, and sort the list.</li>
-      </ul>
-      <p class="about-footnote">Rankings and schedules are based on the data supplied for this page and have not been independently verified. Tournament entries can change, so check the relevant tournament source for the latest confirmation.</p>
-    </div>
-  </dialog>
-
-  <div class="controls-row" aria-label="Player category and schedule view">
-    <button type="button" class="nav-btn active" data-gender="men" aria-pressed="true">Men</button>
-    <button type="button" class="nav-btn" data-gender="women" aria-pressed="false">Women</button>
+  <div>
+    <label for="ranking">Ranking filter</label>
+    <select id="ranking">
+      <option value="all">All rankings</option>
+      <option value="top50">Top 50</option>
+      <option value="top100">Top 100</option>
+      <option value="outside100">Outside top 100</option>
+    </select>
   </div>
 
-  <div class="filters">
-    <div>
-      <label for="search">Search player or tournament</label>
-      <input id="search" type="search" placeholder="Search a player or tournament…">
-    </div>
-    <div>
-      <label for="ranking">Ranking filter</label>
-      <select id="ranking">
-        <option value="all">All rankings</option>
-        <option value="top50">Top 50</option>
-        <option value="top100">Top 100</option>
-        <option value="outside100">Outside top 100</option>
-      </select>
-    </div>
-    <div>
-      <label for="sort">Sort by</label>
-      <select id="sort">
-        <option value="rank">World ranking</option>
-        <option value="name">Player name A–Z</option>
-      </select>
-    </div>
+  <div>
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="rank">World ranking</option>
+      <option value="name">Player name A–Z</option>
+    </select>
+  </div>
+</div>
+
+<div class="controls-row">
+  <button class="week-btn" data-week="this">This week</button>
+  <button class="week-btn" data-week="next">Next week</button>
+  <button class="week-btn" data-week="following">Following week</button>
+  <button class="week-btn active" data-view="threeweek">Three week schedule</button>
+</div>
+
+<section class="table-wrap" aria-live="polite">
+  <div class="table-head">
+    <div class="table-title" id="tableTitle">Men's three-week schedule</div>
+    <div class="count" id="count">Loading...</div>
   </div>
 
-  <div class="controls-row" aria-label="Schedule week">
-    <button type="button" class="week-btn" data-week="this" aria-pressed="true">This week</button>
-    <button type="button" class="week-btn" data-week="next" aria-pressed="false">Next week</button>
-    <button type="button" class="week-btn" data-week="following" aria-pressed="false">Following week</button>
-    <button type="button" class="week-btn" data-view="threeweek" aria-pressed="true">Three week schedule</button>
+  <div class="table-scroll">
+    <table>
+      <thead id="columns"></thead>
+      <tbody id="rows"></tbody>
+    </table>
   </div>
 
-  <section class="table-wrap" aria-live="polite">
-    <div class="table-head">
-      <div class="table-title" id="tableTitle">Men's player summary</div>
-      <div class="count" id="count">21 players</div>
-    </div>
-    <div class="table-scroll">
-      <table>
-        <thead id="columns"></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <div id="empty" class="empty" hidden>No matching players found, or no data has been added for this category yet.</div>
-    <noscript><p class="small-note" style="padding:18px">The interactive rankings and tournament schedule need JavaScript to display. You can still read about the project, its data methodology and how to follow British players using the links below.</p></noscript>
-  </section>
-</main>
-
-<section class="publisher-content" aria-label="About the rankings and schedule">
-  <div class="content-card">
-    <h2>Following British tennis beyond the headlines</h2>
-    <p>British Tennis Players is an independent project designed to make it easier to follow British players across the professional tennis tours. National headlines often focus on a small number of leading names, while many other British players compete week after week on the ATP Challenger Tour and the ITF World Tennis Tour. This tracker brings selected players and their upcoming tournament entries together in one searchable place.</p>
-    <p>The table is intended as a practical overview, not an official ranking list or a live scoring service. It combines a ranking snapshot with tournament information for this week and the following two weeks. You can switch between the men's and women's lists, search for a player or event, filter by ranking band, change the sort order and view the schedule one week at a time.</p>
-    <p>Use the schedule to see where players are listed to compete, compare the range of events represented and identify names you may want to follow. An entry is not a guarantee that a player will compete: withdrawals, qualifying outcomes, alternates and late schedule changes can all affect participation. Always check the tournament organiser or relevant tour for confirmation before relying on an entry.</p>
-  </div>
-  <div class="content-grid">
-    <article class="content-card">
-      <h2>What the tracker covers</h2>
-      <p>The men's section focuses on ATP Tour and ATP Challenger events, including qualifying where shown. The women's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above, including qualifying where shown. The coverage rules are explained in more detail on the data methodology page.</p>
-      <p>The player list is curated for this project and is not intended to represent every British professional player. Absence from the table should not be taken to mean that a player is inactive or has stopped competing.</p>
-      <div class="content-links"><a href="methodology.html">How the data works</a></div>
-    </article>
-    <article class="content-card">
-      <h2>Independent and unaffiliated</h2>
-      <p>British Tennis Players is a fan-run information project. It is not affiliated with, endorsed by or operated by the Lawn Tennis Association, the ATP, the WTA, the ITF or any tournament organiser. Tour names and event names are used to describe the competitions covered.</p>
-      <p>Rankings and tournament entries can change. The information is provided as a convenient guide and should be checked against official sources for the most up-to-date details.</p>
-      <div class="content-links"><a href="about.html">About this project</a><a href="contact.html">Send feedback</a></div>
-    </article>
+  <div id="empty" class="empty" hidden>
+    No matching players found.
   </div>
 </section>
 
-<footer>© 2026 British Tennis Players · Independent fan-run project<br><a href="about.html">About</a><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></footer>
+</main>
+
+<div class="publisher-content">
+
+  <article class="content-card">
+    <h2>Following British tennis beyond the headlines</h2>
+
+    <p>
+      British Tennis Players is an independent project designed to make it
+      easier to follow British players across the professional tennis tours.
+      National coverage often focuses on a small number of leading names,
+      while many other British players compete week after week on the ATP
+      Challenger Tour and ITF World Tennis Tour.
+    </p>
+
+    <p>
+      This tracker brings selected players and their tournament entries
+      together in one searchable place. Use it to discover players, compare
+      the range of events represented and follow their progress.
+    </p>
+
+    <p>
+      Tournament entries can change. A listed entry is not a guarantee
+      that a player will compete.
+    </p>
+  </article>
+
+  <div class="content-grid">
+    <article class="content-card">
+      <h2>What the tracker covers</h2>
+      <p>
+        The men's section focuses on ATP Tour and ATP Challenger events.
+        The women's section includes WTA Tour events and ITF World Tennis
+        Tour events at W50 level and above.
+      </p>
+      <a href="#methodology" data-page="methodology">How the data works</a>
+    </article>
+
+    <article class="content-card">
+      <h2>Independent and unaffiliated</h2>
+      <p>
+        British Tennis Players is a fan-run information project. It is not
+        affiliated with the LTA, ATP, WTA, ITF or any tournament organiser.
+      </p>
+      <a href="#about" data-page="about">About this project</a>
+    </article>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page-section">
+<main>
+  <article class="intro">
+    <div>
+      <h2>About British Tennis Players</h2>
+      <p class="subtext muted">
+        An independent project helping fans follow British players across the professional tennis tours.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>The project</h2>
+    <p>
+      British Tennis Players brings together selected British professional
+      players, ranking snapshots and tournament entries in one searchable
+      tracker. The aim is to make it easier to follow players beyond the
+      small group who regularly receive national coverage.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>What you can find here</h2>
+    <p>
+      The tracker includes men's ATP Tour and ATP Challenger events, and
+      women's WTA Tour events and ITF World Tennis Tour events at W50 level
+      and above. Qualifying entries are included where they are present
+      in the dataset.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Independent fan-run resource</h2>
+    <p>
+      This website is an independent fan-run project. It is not affiliated
+      with, endorsed by or operated by the Lawn Tennis Association, ATP,
+      WTA, ITF or any tournament organiser.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Accuracy and updates</h2>
+    <p>
+      Rankings and tournament entries are snapshots and can change.
+      A listed entry does not guarantee that a player will compete.
+      Please check official tour and tournament sources for the latest
+      confirmation.
+    </p>
+  </article>
+</main>
+</section>
+
+<!-- METHODOLOGY -->
+
+<section id="methodology" class="page-section">
+<main>
+  <article class="intro">
+    <div>
+      <h2>Data Methodology</h2>
+      <p class="subtext muted">
+        How player coverage, rankings and tournament entries are presented.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Player coverage</h2>
+    <p>
+      The player list is curated for this project. It is not a complete
+      register of every British player competing professionally. Absence
+      from the tracker should not be taken to mean that a player is inactive.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Men's coverage</h2>
+    <p>
+      The men's section is intended to cover players competing in ATP Tour
+      and ATP Challenger events, including qualifying entries where listed.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Women's coverage</h2>
+    <p>
+      The women's section is intended to cover WTA Tour events and ITF
+      World Tennis Tour events at W50 level and above, including qualifying
+      entries where listed.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Rankings</h2>
+    <p>
+      The ranking column displays a snapshot of ranking information
+      supplied for the dataset. Rankings are dynamic; this site does not
+      calculate official ATP, WTA or ITF rankings. Consult the relevant
+      official tour ranking page for authoritative current information.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Tournament schedule</h2>
+    <p>
+      The schedule groups tournament information into this week, next
+      week and the following week. Qualifying events are shown where
+      included in the dataset. Entries may change, and an entry is not
+      proof that a player will appear in the main draw or play a match.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Limitations</h2>
+    <p>
+      This is an independent information project, not an official live
+      scoring or tournament entry service. Data may contain omissions
+      or errors. If you spot an issue, please contact BritishTennisUp.
+    </p>
+  </article>
+</main>
+</section>
+
+<!-- TENNIS GUIDE -->
+
+<section id="guide" class="page-section">
+<main>
+  <article class="intro">
+    <div>
+      <h2>British Professional Tennis Guide</h2>
+      <p class="subtext muted">
+        An introduction to the tours and tournament levels represented in the tracker.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Professional tennis is played across several tours</h2>
+    <p>
+      The professional game is not limited to the biggest televised
+      tournaments. Players compete across a calendar of events at
+      different levels. Main-tour events attract the highest-ranked
+      fields, while Challenger and ITF events provide important
+      competitive opportunities for players developing their rankings.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>ATP Tour and ATP Challenger Tour</h2>
+    <p>
+      The ATP Tour is the men's top-level professional circuit.
+      The ATP Challenger Tour sits below it and provides ranking
+      points and competition for players working towards the main
+      tour or seeking to improve their position.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>WTA Tour and ITF World Tennis Tour</h2>
+    <p>
+      The WTA Tour is the women's top-level professional circuit.
+      The ITF World Tennis Tour provides a pathway of professional
+      events at different levels. W-number labels such as W50 or W75
+      identify event categories on the women's ITF circuit.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Main draw, qualifying and entries</h2>
+    <p>
+      A player listed in qualifying is not yet in the main draw.
+      Qualifying is a separate stage in which players compete for
+      places in the main tournament. Entry lists can change before
+      an event begins, and players may withdraw.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>How to use this tracker</h2>
+    <p>
+      Start with the three-week schedule to get an overview. Search
+      for a player or event, narrow the list using the ranking filter,
+      or use the individual week buttons to focus on one part of
+      the calendar.
+    </p>
+  </article>
+</main>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="page-section">
+<main>
+  <article class="card">
+    <h2>Contact BritishTennisUp</h2>
+    <p>
+      For corrections, suggestions or questions about British Tennis
+      Players, contact the project on X.
+    </p>
+    <p>
+      <a href="https://x.com/BritishTennisUp" target="_blank" rel="noopener">
+        <strong>@BritishTennisUp</strong>
+      </a>
+    </p>
+  </article>
+</main>
+</section>
+
+<!-- PRIVACY -->
+
+<section id="privacy" class="page-section">
+<main>
+  <article class="intro">
+    <div>
+      <h2>Privacy Policy</h2>
+      <p class="subtext muted">
+        Information about privacy, cookies and third-party advertising.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>About this policy</h2>
+    <p>
+      British Tennis Players is an independent information project.
+      This website does not currently provide visitor accounts,
+      subscriptions or a form for submitting personal information.
+      Technical information may still be processed by the hosting
+      provider and services used to deliver or protect the website.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Advertising and cookies</h2>
+    <p>
+      This website includes Google AdSense advertising code.
+      Google and its advertising partners may use cookies or similar
+      technologies to store or access information on your device,
+      deliver advertisements and measure advertising performance.
+    </p>
+    <p>
+      Personalised advertising and consent options depend on your
+      location and the settings presented to you.
+    </p>
+    <p>
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
+        Google's explanation of data use on partner sites
+      </a>
+    </p>
+    <p>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+        Google's Privacy Policy
+      </a>
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Your choices</h2>
+    <p>
+      Cookie and advertising consent requirements vary by jurisdiction.
+      The site owner should ensure that an appropriate Google-certified
+      consent management platform is configured for the regions and
+      advertising products being used.
+    </p>
+    <p>
+      You can also configure your browser to block or delete cookies.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>External websites</h2>
+    <p>
+      This site links to third-party services, including social media
+      and official tennis organisations. Those services operate under
+      their own privacy policies and terms.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Questions</h2>
+    <p>
+      For privacy questions about this independent project, contact
+      <a href="https://x.com/BritishTennisUp" target="_blank" rel="noopener">
+        BritishTennisUp on X
+      </a>.
+    </p>
+  </article>
+</main>
+</section>
+
+<footer>
+  © 2026 British Tennis Players · Independent fan-run project
+  <br><br>
+  <a href="#about" data-page="about">About</a>
+  <a href="#methodology" data-page="methodology">Methodology</a>
+  <a href="#guide" data-page="guide">Tennis Guide</a>
+  <a href="#contact" data-page="contact">Contact</a>
+  <a href="#privacy" data-page="privacy">Privacy</a>
+</footer>
 
 <script>
-(function () {
-  const players = {
-    men: [
-      {name:"Arthur Fery",rank:32,age:24,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
-      {name:"Cameron Norrie",rank:45,age:31,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
-      {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
-      {name:"Toby Samuel",rank:97,age:24,thisEvent:"Ch 100 Bratislava",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
-      {name:"Jan Choinski",rank:113,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Metz"},
-      {name:"Jack Pinnington Jones",rank:190,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville",laterEvent:"—"},
-      {name:"Liam Broady",rank:212,age:32,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
-      {name:"Harry Wendelken",rank:213,age:24,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville",laterEvent:"Ch 50 Champaign"},
-      {name:"Henry Searle",rank:217,age:20,thisEvent:"—",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
-      {name:"Felix Gill",rank:228,age:24,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
-      {name:"Billy Harris",rank:232,age:31,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
-      {name:"Jay Clarke",rank:241,age:28,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Monastir",laterEvent:"—"},
-      {name:"Max Basing",rank:259,age:24,thisEvent:"—",nextEvent:"Ch 75 Matsuyama",laterEvent:"—"},
-      {name:"Charles Broom",rank:264,age:28,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Brisbane",laterEvent:"Ch 75 Sydney"},
-      {name:"Alastair Gray",rank:270,age:28,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
-      {name:"Ollie Tarvet",rank:275,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
-      {name:"Giles Hussey",rank:330,age:29,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
-      {name:"Lui Maxted",rank:428,age:22,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
-      {name:"Emile Hudd",rank:466,age:26,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"—",laterEvent:"—"},
-      {name:"Johannus Monday",rank:509,age:24,thisEvent:"—",nextEvent:"Ch 50 Hersonissos Qualifying",laterEvent:"—"},
-      {name:"Ryan Peniston",rank:886,age:30,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"},
-      {name:"Marcus Walters",rank:898,age:28,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"}
-    ],
+/* PLAYER DATA
+   These are the records carried over from the existing website.
+   Update rankings and entries before presenting them as current.
+*/
 
-    women: [
-      {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
-      {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
-      {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
-      {name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
-      {name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
-      {name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
-      {name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
-      {name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
-      {name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
-      {name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
-      {name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
-    ]
-  };
+const players = {
+men: [
+{name:"Arthur Fery",rank:32,age:24,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
+{name:"Cameron Norrie",rank:45,age:31,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
+{name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
+{name:"Toby Samuel",rank:97,age:24,thisEvent:"Ch 100 Bratislava",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
+{name:"Jan Choinski",rank:113,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Metz"},
+{name:"Jack Pinnington Jones",rank:190,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville",laterEvent:"—"},
+{name:"Liam Broady",rank:212,age:32,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
+{name:"Harry Wendelken",rank:213,age:24,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville",laterEvent:"Ch 50 Champaign"},
+{name:"Henry Searle",rank:217,age:20,thisEvent:"—",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
+{name:"Felix Gill",rank:228,age:24,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
+{name:"Billy Harris",rank:232,age:31,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
+{name:"Jay Clarke",rank:241,age:28,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Monastir",laterEvent:"—"},
+{name:"Max Basing",rank:259,age:24,thisEvent:"—",nextEvent:"Ch 75 Matsuyama",laterEvent:"—"},
+{name:"Charles Broom",rank:264,age:28,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Brisbane",laterEvent:"Ch 75 Sydney"},
+{name:"Alastair Gray",rank:270,age:28,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
+{name:"Ollie Tarvet",rank:275,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
+{name:"Giles Hussey",rank:330,age:29,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
+{name:"Lui Maxted",rank:428,age:22,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
+{name:"Emile Hudd",rank:466,age:26,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"—",laterEvent:"—"},
+{name:"Johannus Monday",rank:509,age:24,thisEvent:"—",nextEvent:"Ch 50 Hersonissos Qualifying",laterEvent:"—"},
+{name:"Ryan Peniston",rank:886,age:30,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"},
+{name:"Marcus Walters",rank:898,age:28,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"}
+],
 
-  const state = {
-    gender:"men",
-    view:"threeweek",
-    week:"this"
-  };
+women: [
+{name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
+{name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
+{name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
+{name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
+{name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
+{name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
+{name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
+{name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
+{name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
+{name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
+{name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
+]
+};
 
-  const el = id => document.getElementById(id);
+const state = {
+gender:"men",
+view:"threeweek",
+week:"this"
+};
 
-  const safe = value =>
-    String(value == null ? "—" : value).replace(/[&<>"']/g, ch => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[ch]));
+const el = id => document.getElementById(id);
 
-  const eventKey = () =>
-    state.week === "this" ? "thisEvent" :
-    state.week === "next" ? "nextEvent" : "laterEvent";
+function safe(value) {
+return String(value == null ? "—" : value).replace(/[&<>"']/g, ch => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[ch]));
+}
 
-  function tourLevel(event) {
-    if (!event || event === "—") return "—";
-    if (event.startsWith("ATP ")) return "ATP Tour";
-    if (event.startsWith("Ch ")) return "Challenger";
-    if (/WTA/i.test(event)) return "WTA";
-    if (/^W\d+\b/i.test(event)) return "ITF";
-    return "—";
-  }
+function eventKey() {
+return state.week === "this" ? "thisEvent" :
+state.week === "next" ? "nextEvent" : "laterEvent";
+}
 
-  function filtered() {
-    const query = el("search").value.trim().toLowerCase();
-    const range = el("ranking").value;
+function tourLevel(event) {
+if (!event || event === "—") return "—";
+if (event.startsWith("ATP ")) return "ATP Tour";
+if (event.startsWith("Ch ")) return "Challenger";
+if (/WTA/i.test(event)) return "WTA";
+if (/^W\d+\b/i.test(event)) return "ITF";
+return "—";
+}
 
-    let list = players[state.gender].filter(p => {
-      const rankOK =
-        range === "all" ||
-        (range === "top50" && p.rank <= 50) ||
-        (range === "top100" && p.rank <= 100) ||
-        (range === "outside100" && p.rank > 100);
+function filtered() {
+const query = el("search").value.trim().toLowerCase();
+const range = el("ranking").value;
 
-      const textOK =
-        (p.name+" "+p.thisEvent+" "+p.nextEvent+" "+p.laterEvent)
-        .toLowerCase().includes(query);
+let list = players[state.gender].filter(p => {
+const rankOK =
+range === "all" ||
+(range === "top50" && p.rank <= 50) ||
+(range === "top100" && p.rank <= 100) ||
+(range === "outside100" && p.rank > 100);
 
-      const key = eventKey();
+const textOK =
+(p.name+" "+p.thisEvent+" "+p.nextEvent+" "+p.laterEvent)
+.toLowerCase().includes(query);
 
-      const scheduleOK =
-        state.view === "schedule" ? p[key] !== "—" :
-        state.view === "threeweek" ?
-        [p.thisEvent,p.nextEvent,p.laterEvent].some(event => event !== "—") :
-        true;
+const key = eventKey();
 
-      return rankOK && textOK && scheduleOK;
-    });
+const scheduleOK =
+state.view === "schedule" ? p[key] !== "—" :
+state.view === "threeweek" ?
+[p.thisEvent,p.nextEvent,p.laterEvent].some(e => e !== "—") :
+true;
 
-    const sort = el("sort").value;
+return rankOK && textOK && scheduleOK;
+});
 
-    list.sort((a,b) =>
-      sort === "name" ?
-      a.name.localeCompare(b.name) :
-      a.rank-b.rank
-    );
+list.sort((a,b) =>
+el("sort").value === "name" ?
+a.name.localeCompare(b.name) :
+a.rank-b.rank
+);
 
-    return list;
-  }
+return list;
+}
 
-  function render() {
-    const list = filtered();
-    const gender = state.gender === "men" ? "Men's" : "Women's";
+function render() {
+const list = filtered();
+const gender = state.gender === "men" ? "Men's" : "Women's";
 
-    const weekLabel =
-      state.week === "this" ? "This week" :
-      state.week === "next" ? "Next week" : "Following week";
+const weekLabel =
+state.week === "this" ? "This week" :
+state.week === "next" ? "Next week" : "Following week";
 
-    const isThreeWeek = state.view === "threeweek";
+const three = state.view === "threeweek";
 
-    el("heading").textContent =
-      gender + (isThreeWeek ? " three-week schedule" : " schedule · " + weekLabel);
+el("heading").textContent =
+gender+(three ? " three-week schedule" : " schedule · "+weekLabel);
 
-    el("tableTitle").textContent =
-      gender + (isThreeWeek ? " three-week schedule" : " schedule · " + weekLabel);
+el("tableTitle").textContent =
+gender+(three ? " three-week schedule" : " schedule · "+weekLabel);
 
-    if (isThreeWeek) {
-      const entries = list.reduce((n,p) =>
-        n + [p.thisEvent,p.nextEvent,p.laterEvent]
-        .filter(event => event !== "—").length,0
-      );
+if (three) {
+const entries = list.reduce((n,p) =>
+n+[p.thisEvent,p.nextEvent,p.laterEvent].filter(e => e !== "—").length,0
+);
 
-      el("count").textContent =
-        list.length + (list.length === 1 ? " player" : " players") +
-        " · " + entries + (entries === 1 ? " entry" : " entries");
+el("count").textContent =
+list.length+" "+(list.length === 1 ? "player" : "players")+
+" · "+entries+" "+(entries === 1 ? "entry" : "entries");
 
-      el("columns").innerHTML =
-        "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>This week</th><th>Next week</th><th>Following week</th></tr>";
+el("columns").innerHTML =
+"<tr><th>Player</th><th>World ranking</th><th>Age</th><th>This week</th><th>Next week</th><th>Following week</th></tr>";
 
-      const eventCell = event => {
-        if (!event || event === "—") {
-          return '<span class="muted">—</span>';
-        }
+const cell = event => {
+if (!event || event === "—") return '<span class="muted">—</span>';
 
-        const level = tourLevel(event);
+const level = tourLevel(event);
+const cls = level === "Challenger" ? "challenger" :
+level === "ITF" ? "itf" : "atp";
 
-        const badgeClass =
-          level === "Challenger" ? "challenger" :
-          level === "ITF" ? "itf" : "atp";
+return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
+'<div class="event">'+safe(event)+'</div>';
+};
 
-        return '<span class="badge '+badgeClass+'">'+safe(level)+'</span>' +
-          '<div class="event">'+safe(event)+'</div>';
-      };
+el("rows").innerHTML = list.map(p =>
+'<tr>'+
+'<td class="player">'+safe(p.name)+'</td>'+
+'<td class="rank">'+safe(p.rank)+'</td>'+
+'<td class="age">'+safe(p.age)+'</td>'+
+'<td>'+cell(p.thisEvent)+'</td>'+
+'<td>'+cell(p.nextEvent)+'</td>'+
+'<td>'+cell(p.laterEvent)+'</td>'+
+'</tr>'
+).join("");
 
-      el("rows").innerHTML = list.map(p =>
-        '<tr>' +
-          '<td class="player">'+safe(p.name)+'</td>' +
-          '<td class="rank">'+safe(p.rank)+'</td>' +
-          '<td class="age">'+safe(p.age)+'</td>' +
-          '<td>'+eventCell(p.thisEvent)+'</td>' +
-          '<td>'+eventCell(p.nextEvent)+'</td>' +
-          '<td>'+eventCell(p.laterEvent)+'</td>' +
-        '</tr>'
-      ).join("");
+} else {
+const key = eventKey();
 
-    } else {
-      const key = eventKey();
+el("count").textContent = list.length+" entries";
 
-      el("count").textContent = list.length + " entries";
+el("columns").innerHTML =
+"<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
 
-      el("columns").innerHTML =
-        "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
+el("rows").innerHTML = list.map(p => {
+const level = tourLevel(p[key]);
+const cls = level === "Challenger" ? "challenger" :
+level === "ITF" ? "itf" : "atp";
 
-      el("rows").innerHTML = list.map(p => {
-        const level = tourLevel(p[key]);
+return '<tr>'+
+'<td class="player">'+safe(p.name)+'</td>'+
+'<td class="rank">'+safe(p.rank)+'</td>'+
+'<td class="age">'+safe(p.age)+'</td>'+
+'<td>'+(level === "—" ? "—" :
+'<span class="badge '+cls+'">'+safe(level)+'</span>')+'</td>'+
+'<td class="event">'+safe(p[key])+'</td>'+
+'<td>'+safe(weekLabel)+'</td>'+
+'</tr>';
+}).join("");
+}
 
-        const badgeClass =
-          level === "Challenger" ? "challenger" :
-          level === "ITF" ? "itf" : "atp";
+el("empty").hidden = list.length !== 0;
 
-        return '<tr>' +
-          '<td class="player">'+safe(p.name)+'</td>' +
-          '<td class="rank">'+safe(p.rank)+'</td>' +
-          '<td class="age">'+safe(p.age)+'</td>' +
-          '<td>'+(level === "—" ? '—' :
-            '<span class="badge '+badgeClass+'">'+safe(level)+'</span>')+'</td>' +
-          '<td class="event">'+safe(p[key])+'</td>' +
-          '<td>'+safe(weekLabel)+'</td>' +
-        '</tr>';
-      }).join("");
-    }
+document.querySelectorAll("[data-gender]").forEach(b => {
+const active = b.dataset.gender === state.gender;
+b.classList.toggle("active",active);
+b.setAttribute("aria-pressed",String(active));
+});
 
-    el("empty").hidden = list.length !== 0;
+document.querySelectorAll("[data-view]").forEach(b => {
+const active = b.dataset.view === state.view;
+b.classList.toggle("active",active);
+b.setAttribute("aria-pressed",String(active));
+});
 
-    document.querySelectorAll("[data-gender]").forEach(b => {
-      const active = b.dataset.gender === state.gender;
-      b.classList.toggle("active",active);
-      b.setAttribute("aria-pressed",String(active));
-    });
+document.querySelectorAll("[data-week]").forEach(b => {
+const active = state.view === "schedule" && b.dataset.week === state.week;
+b.classList.toggle("active",active);
+b.setAttribute("aria-pressed",String(active));
+});
+}
 
-    document.querySelectorAll("[data-view]").forEach(b => {
-      const active = b.dataset.view === state.view;
-      b.classList.toggle("active",active);
-      b.setAttribute("aria-pressed",String(active));
-    });
+/* Tracker controls */
 
-    document.querySelectorAll("[data-week]").forEach(b => {
-      const active = state.view === "schedule" && b.dataset.week === state.week;
-      b.classList.toggle("active",active);
-      b.setAttribute("aria-pressed",String(active));
-    });
-  }
+document.querySelectorAll("[data-gender]").forEach(b =>
+b.addEventListener("click",() => {
+state.gender = b.dataset.gender;
+render();
+})
+);
 
-  document.querySelectorAll("[data-gender]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.gender = b.dataset.gender;
-      render();
-    })
-  );
+document.querySelectorAll("[data-week]").forEach(b =>
+b.addEventListener("click",() => {
+state.week = b.dataset.week;
+state.view = "schedule";
+render();
+})
+);
 
-  document.querySelectorAll("[data-view]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.view = b.dataset.view;
-      render();
-    })
-  );
+document.querySelectorAll("[data-view]").forEach(b =>
+b.addEventListener("click",() => {
+state.view = b.dataset.view;
+render();
+})
+);
 
-  document.querySelectorAll("[data-week]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.week = b.dataset.week;
-      state.view = "schedule";
-      render();
-    })
-  );
+["search","ranking","sort"].forEach(id =>
+el(id).addEventListener(id === "search" ? "input" : "change",render)
+);
 
-  el("search").addEventListener("input",render);
-  el("ranking").addEventListener("change",render);
-  el("sort").addEventListener("change",render);
+/* Navigation between sections */
 
-  const aboutDialog = el("aboutDialog");
+function showPage(page) {
+document.querySelectorAll(".page-section").forEach(section => {
+section.classList.toggle("active",section.id === page);
+});
 
-  el("aboutOpen").addEventListener("click", () =>
-    aboutDialog.showModal()
-  );
+if (page !== "home") {
+window.scrollTo({top:0,behavior:"smooth"});
+}
+}
 
-  el("aboutClose").addEventListener("click", () =>
-    aboutDialog.close()
-  );
+document.querySelectorAll("[data-page]").forEach(link => {
+link.addEventListener("click",event => {
+event.preventDefault();
+const page = link.dataset.page;
+history.pushState(null,"","#"+page);
+showPage(page);
+});
+});
 
-  aboutDialog.addEventListener("click", event => {
-    if (event.target === aboutDialog) aboutDialog.close();
-  });
+window.addEventListener("popstate",() => {
+const page = location.hash.replace("#","") || "home";
+showPage(document.getElementById(page) ? page : "home");
+});
 
-  render();
-})();
+function showAbout() {
+showPage("about");
+history.pushState(null,"","#about");
+}
+
+/* Initial page */
+
+const initialPage = location.hash.replace("#","") || "home";
+showPage(document.getElementById(initialPage) ? initialPage : "home");
+render();
+
 </script>
 
 </body>
