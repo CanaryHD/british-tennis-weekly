@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c78">
-
 <title>British Tennis Players | Rankings & Tournament Schedule</title>
 <meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
 <meta name="robots" content="index,follow">
@@ -21,9 +20,7 @@
   --ink:#15233a;
   --muted:#68758a;
   --line:#e1e8f2;
-  --page:#f4f7fc;
   --pale:#edf3ff;
-  --green:#14734b;
 }
 
 * {box-sizing:border-box}
@@ -84,7 +81,6 @@ header:before {
   background:white;
   color:#123d83;
   font-weight:950;
-  box-shadow:0 5px 15px #00143755;
 }
 
 h1 {
@@ -133,18 +129,6 @@ header p {
   box-shadow:0 8px 22px rgba(14,48,103,.15);
 }
 
-.banner-inner:after {
-  content:"";
-  position:absolute;
-  right:150px;
-  top:-42px;
-  width:140px;
-  height:140px;
-  border:18px solid rgba(255,255,255,.07);
-  border-radius:50%;
-  pointer-events:none;
-}
-
 .banner-icon {
   position:relative;
   z-index:1;
@@ -157,7 +141,6 @@ header p {
   color:#123c78;
   font-size:1.35rem;
   font-weight:900;
-  box-shadow:0 4px 12px #00143735;
 }
 
 .banner-copy {
@@ -170,7 +153,6 @@ header p {
 .banner-copy strong {
   display:block;
   font-size:1rem;
-  line-height:1.35;
 }
 
 .banner-sub {
@@ -199,14 +181,9 @@ header p {
   font-size:.88rem;
   font-weight:900;
   white-space:nowrap;
-  box-shadow:0 4px 12px #00143730;
-  transition:transform .15s,background .15s;
 }
 
-.banner-action:hover {
-  background:#edf3ff;
-  transform:translateY(-1px);
-}
+.banner-action:hover {background:#edf3ff}
 
 nav {
   background:white;
@@ -252,12 +229,6 @@ h2 {
   color:var(--navy);
 }
 
-h3 {
-  color:var(--navy);
-  font-size:1.08rem;
-  margin:20px 0 7px;
-}
-
 .muted {color:var(--muted)}
 
 .subtext {
@@ -275,11 +246,6 @@ h3 {
   font-size:.8rem;
   font-weight:800;
   cursor:pointer;
-}
-
-.about-button:hover {
-  background:#edf3ff;
-  border-color:#9bb9e8;
 }
 
 .about-dialog {
@@ -307,9 +273,7 @@ h3 {
 }
 
 .dialog-head h2 {font-size:1.2rem;color:white}
-
 .dialog-body {padding:20px 23px;line-height:1.7}
-
 .dialog-body ul {padding-left:21px}
 
 .dialog-footnote {
@@ -354,26 +318,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
   padding:10px 16px;
   font-size:.86rem;
   font-weight:800;
-  transition:transform .15s,box-shadow .15s;
-}
-
-.nav-btn:hover,.week-btn:hover {
-  transform:translateY(-1px);
-  box-shadow:0 5px 12px #14285017;
 }
 
 .nav-btn.active {
   background:var(--navy);
   border-color:var(--navy);
   color:white;
-  box-shadow:inset 0 -3px 0 var(--red),0 5px 12px #071d4920;
+  box-shadow:inset 0 -3px 0 var(--red);
 }
 
 .week-btn[aria-pressed="true"] {
   background:var(--blue);
   border-color:var(--blue);
   color:white;
-  box-shadow:inset 0 -3px 0 var(--red),0 4px 12px #174ea628;
+  box-shadow:inset 0 -3px 0 var(--red);
 }
 
 .filters {
@@ -385,14 +343,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
   border:1px solid #e2e9f3;
   border-radius:15px;
   margin:16px 0;
-  box-shadow:0 6px 20px #12305b09;
 }
 
 label {
   display:block;
   font-size:.72rem;
   font-weight:850;
-  letter-spacing:.035em;
   color:#53647c;
   margin-bottom:6px;
 }
@@ -406,12 +362,6 @@ input,select {
   background:white;
   color:var(--ink);
   font-size:.9rem;
-}
-
-input:focus,select:focus {
-  border-color:#3975ce;
-  box-shadow:0 0 0 3px #3975ce1a;
-  outline:0;
 }
 
 .table-wrap {
@@ -429,7 +379,6 @@ input:focus,select:focus {
   gap:10px;
   flex-wrap:wrap;
   padding:17px 19px;
-  background:linear-gradient(90deg,#fff,#f9fbff);
   border-bottom:1px solid #e5ebf4;
 }
 
@@ -534,8 +483,6 @@ tbody tr:last-child td {border-bottom:0}
   line-height:1.75;
 }
 
-.content-card p:last-child,.card p:last-child {margin-bottom:0}
-
 .content-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -561,8 +508,6 @@ tbody tr:last-child td {border-bottom:0}
   font-weight:750;
 }
 
-.content-links a:hover {background:var(--navy)}
-
 .page-section {display:none}
 .page-section.active {display:block}
 
@@ -577,14 +522,9 @@ footer a {margin:0 7px}
 
 @media(max-width:720px) {
   header {padding:27px 16px 42px}
-  header:before {width:240px;height:240px;right:-100px;top:-120px}
   main {padding:20px 12px 30px}
-  .intro {padding:18px 16px;border-radius:14px}
-  .filters {grid-template-columns:1fr;padding:14px;border-radius:13px}
-  .controls-row {gap:8px}
-  .nav-btn,.week-btn {font-size:.82rem;padding:10px 9px;border-radius:9px}
-  .table-wrap {border-radius:13px}
-  .table-head {padding:14px}
+  .intro {padding:18px 16px}
+  .filters {grid-template-columns:1fr}
   .content-grid {grid-template-columns:1fr}
   .nav-inner {gap:10px 15px}
 }
@@ -593,31 +533,22 @@ footer a {margin:0 7px}
   .creator-banner {padding:11px 10px}
   .donate-banner {padding:0 10px 11px}
   .banner-inner {
-    display:flex;
     flex-wrap:wrap;
     align-items:flex-start;
     gap:10px;
     padding:13px 12px;
-    border-radius:13px;
   }
   .banner-icon {
     flex:0 0 39px;
-    width:39px;
     height:39px;
-    border-radius:11px;
-    font-size:1.15rem;
   }
   .banner-copy {flex:1 1 calc(100% - 50px)}
-  .banner-copy strong {font-size:.9rem}
-  .banner-sub {font-size:.76rem}
   .banner-action {
     flex:0 0 100%;
     width:100%;
     min-width:0;
     min-height:44px;
     margin:0;
-    padding:10px 12px;
-    font-size:.82rem;
   }
 }
 </style>
@@ -637,35 +568,29 @@ footer a {margin:0 7px}
   </div>
 </header>
 
-<!-- FOLLOW BANNER -->
-<div class="creator-banner" role="complementary" aria-label="Follow BritishTennisUp">
+<div class="creator-banner">
   <div class="banner-inner">
-    <span class="banner-icon" aria-hidden="true">𝕏</span>
+    <span class="banner-icon">𝕏</span>
     <span class="banner-copy">
       <strong>BritishTennisUp</strong>
       <span class="banner-sub">Follow on X for more British tennis news, rankings and updates.</span>
     </span>
-    <a class="banner-action" href="https://x.com/BritishTennisUp" target="_blank" rel="noopener noreferrer">
-      Follow @BritishTennisUp <span aria-hidden="true">↗</span>
-    </a>
+    <a class="banner-action" href="https://x.com/BritishTennisUp" target="_blank" rel="noopener noreferrer">Follow @BritishTennisUp ↗</a>
   </div>
 </div>
 
-<!-- DONATION BANNER -->
-<div class="donate-banner" role="complementary" aria-label="Support the website">
+<div class="donate-banner">
   <div class="banner-inner">
-    <span class="banner-icon" aria-hidden="true">☕</span>
+    <span class="banner-icon">☕</span>
     <span class="banner-copy">
       <strong>Support This Website</strong>
       <span class="banner-sub">Enjoying the site? Help keep it running and support future updates with a small donation.</span>
     </span>
-    <a class="banner-action" href="https://buymeacoffee.com/britishtennisupdates" target="_blank" rel="noopener noreferrer">
-      Donate <span aria-hidden="true">↗</span>
-    </a>
+    <a class="banner-action" href="https://buymeacoffee.com/britishtennisupdates" target="_blank" rel="noopener noreferrer">Donate ↗</a>
   </div>
 </div>
 
-<nav class="site-nav" aria-label="Main navigation">
+<nav aria-label="Main navigation">
   <div class="nav-inner">
     <a href="#home" data-page="home">Player rankings &amp; schedule</a>
     <a href="#about" data-page="about">About</a>
@@ -676,25 +601,36 @@ footer a {margin:0 7px}
   </div>
 </nav>
 
-<!-- HOME / PLAYER TRACKER -->
+<!-- HOME -->
 <section id="home" class="page-section active">
 <main>
-
   <div class="intro">
     <div>
       <h2 id="heading">Men's three-week schedule</h2>
-      <p class="subtext muted">
-        Explore the latest snapshot of rankings and tournament entries for selected British players competing on the professional tours. Use the filters below to compare players and follow their upcoming events.
-      </p>
+      <p class="subtext muted">Explore rankings and tournament entries for selected British players competing on the professional tours. Search players, filter rankings and follow upcoming events.</p>
     </div>
-    <button type="button" class="about-button" id="aboutOpen" aria-haspopup="dialog" aria-controls="aboutDialog">
-      ⓘ What is this page?
-    </button>
+    <button type="button" class="about-button" id="aboutOpen">ⓘ What is this page?</button>
   </div>
 
-  <div class="controls-row" aria-label="Player category">
-    <button type="button" class="nav-btn active" data-gender="men" aria-pressed="true">Men</button>
-    <button type="button" class="nav-btn" data-gender="women" aria-pressed="false">Women</button>
+  <dialog class="about-dialog" id="aboutDialog">
+    <div class="dialog-head">
+      <h2>About British Tennis Players</h2>
+      <button type="button" class="about-close" id="aboutClose">Close ✕</button>
+    </div>
+    <div class="dialog-body">
+      <p>This page brings together British players' world rankings and tournament entries for this week, next week and the following week.</p>
+      <ul>
+        <li><strong>Men:</strong> ATP Tour and ATP Challenger events, including qualifying entries where supplied.</li>
+        <li><strong>Women:</strong> WTA Tour and ITF World Tennis Tour events at W50 level and above.</li>
+        <li><strong>Explore:</strong> switch categories, search players, filter rankings and view the schedule.</li>
+      </ul>
+      <p class="dialog-footnote">Rankings and schedules can change. Check official tour and tournament sources for confirmation.</p>
+    </div>
+  </dialog>
+
+  <div class="controls-row">
+    <button class="nav-btn active" data-gender="men" aria-pressed="true">Men</button>
+    <button class="nav-btn" data-gender="women" aria-pressed="false">Women</button>
   </div>
 
   <div class="filters">
@@ -720,11 +656,11 @@ footer a {margin:0 7px}
     </div>
   </div>
 
-  <div class="controls-row" aria-label="Schedule week">
-    <button type="button" class="week-btn" data-week="this" aria-pressed="false">This week</button>
-    <button type="button" class="week-btn" data-week="next" aria-pressed="false">Next week</button>
-    <button type="button" class="week-btn" data-week="following" aria-pressed="false">Following week</button>
-    <button type="button" class="week-btn active" data-view="threeweek" aria-pressed="true">Three week schedule</button>
+  <div class="controls-row">
+    <button class="week-btn" data-week="this">This week</button>
+    <button class="week-btn" data-week="next">Next week</button>
+    <button class="week-btn" data-week="following">Following week</button>
+    <button class="week-btn active" data-view="threeweek">Three week schedule</button>
   </div>
 
   <section class="table-wrap" aria-live="polite">
@@ -738,41 +674,28 @@ footer a {margin:0 7px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <div id="empty" class="empty" hidden>No matching players found, or no data has been added for this category yet.</div>
+    <div id="empty" class="empty" hidden>No matching players found.</div>
   </section>
-
 </main>
 
 <div class="publisher-content">
   <article class="content-card">
     <h2>Following British tennis beyond the headlines</h2>
-    <p>
-      British Tennis Players is an independent project designed to make it easier to follow British players across the professional tennis tours. National coverage often focuses on a small number of leading names, while many other British players compete week after week on the ATP Challenger Tour and ITF World Tennis Tour.
-    </p>
-    <p>
-      This tracker brings selected players and their tournament entries together in one searchable place. Use it to discover players, compare the range of events represented and follow their progress.
-    </p>
-    <p>
-      The table is a practical overview, not an official ranking list or live scoring service. Tournament entries can change, and an entry is not a guarantee that a player will compete.
-    </p>
+    <p>British Tennis Players is an independent project designed to make it easier to follow British players across the professional tennis tours. National coverage often focuses on a small number of leading names, while many other British players compete week after week on the ATP Challenger Tour and ITF World Tennis Tour.</p>
+    <p>This tracker brings selected players and their tournament entries together in one searchable place. Use it to discover players, compare the range of events represented and follow their progress.</p>
+    <p>The table is a practical overview, not an official ranking list or live scoring service. Tournament entries can change, and an entry is not a guarantee that a player will compete.</p>
   </article>
 
   <div class="content-grid">
     <article class="content-card">
       <h2>What the tracker covers</h2>
-      <p>The men's section focuses on ATP Tour and ATP Challenger events. The women's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above. Qualifying entries are included where supplied.</p>
-      <div class="content-links">
-        <a href="#methodology" data-page="methodology">How the data works</a>
-      </div>
+      <p>The men's section focuses on ATP Tour and ATP Challenger events. The women's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above.</p>
+      <div class="content-links"><a href="#methodology" data-page="methodology">How the data works</a></div>
     </article>
-
     <article class="content-card">
       <h2>Independent and unaffiliated</h2>
       <p>This is a fan-run information project and is not affiliated with the LTA, ATP, WTA, ITF or any tournament organiser.</p>
-      <div class="content-links">
-        <a href="#about" data-page="about">About this project</a>
-        <a href="#contact" data-page="contact">Send feedback</a>
-      </div>
+      <div class="content-links"><a href="#about" data-page="about">About this project</a><a href="#contact" data-page="contact">Send feedback</a></div>
     </article>
   </div>
 </div>
@@ -787,25 +710,21 @@ footer a {margin:0 7px}
       <p class="subtext muted">An independent project helping fans follow British players across the professional tennis tours.</p>
     </div>
   </article>
-
   <article class="card">
     <h2>The project</h2>
     <p>British Tennis Players brings together selected British professional players, ranking snapshots and tournament entries in one searchable tracker. The aim is to make it easier to follow players beyond the small group who regularly receive national coverage.</p>
   </article>
-
   <article class="card">
     <h2>What you can find here</h2>
-    <p>The tracker includes men's ATP Tour and ATP Challenger events, and women's WTA Tour events and ITF World Tennis Tour events at W50 level and above. Qualifying entries are included where they are present in the supplied data.</p>
+    <p>The tracker includes men's ATP Tour and ATP Challenger events, and women's WTA Tour events and ITF World Tennis Tour events at W50 level and above. Qualifying entries are included where present in the supplied data.</p>
   </article>
-
   <article class="card">
     <h2>Independent fan-run resource</h2>
-    <p>This website is an independent fan-run project. It is not affiliated with, endorsed by or operated by the Lawn Tennis Association, ATP, WTA, ITF or any tournament organiser. Inclusion in the tracker is not an endorsement or official selection.</p>
+    <p>This website is an independent fan-run project. It is not affiliated with, endorsed by or operated by the Lawn Tennis Association, ATP, WTA, ITF or any tournament organiser.</p>
   </article>
-
   <article class="card">
     <h2>Accuracy and updates</h2>
-    <p>Rankings and tournament entries are snapshots and can change. A listed entry does not guarantee that a player will compete. Please check official tour and tournament sources for the latest confirmation, and use the Contact page to suggest a correction.</p>
+    <p>Rankings and tournament entries are snapshots and can change. A listed entry does not guarantee that a player will compete. Please check official tour and tournament sources for the latest confirmation.</p>
   </article>
 </main>
 </section>
@@ -816,35 +735,29 @@ footer a {margin:0 7px}
   <article class="intro">
     <div>
       <h2>Data Methodology</h2>
-      <p class="subtext muted">How player coverage, ranking snapshots and tournament entries are presented on this website.</p>
+      <p class="subtext muted">How player coverage, ranking snapshots and tournament entries are presented.</p>
     </div>
   </article>
-
   <article class="card">
     <h2>Player coverage</h2>
     <p>The player list is curated for this project. It is not a complete register of every British player competing professionally, and absence from the tracker should not be taken to mean that a player is inactive.</p>
   </article>
-
   <article class="card">
     <h2>Men's coverage</h2>
     <p>The men's section is intended to cover players competing in ATP Tour and ATP Challenger events, including qualifying entries where listed.</p>
   </article>
-
   <article class="card">
     <h2>Women's coverage</h2>
     <p>The women's section is intended to cover WTA Tour events and ITF World Tennis Tour events at W50 level and above, including qualifying entries where listed.</p>
   </article>
-
   <article class="card">
     <h2>Rankings</h2>
     <p>The ranking column displays a snapshot of ranking information supplied for the dataset. Rankings are dynamic; the site does not calculate official ATP, WTA or ITF rankings. Consult the relevant official tour ranking page for authoritative current information.</p>
   </article>
-
   <article class="card">
     <h2>Tournament schedule</h2>
     <p>The schedule groups tournament information into this week, next week and the following week. Qualifying events are shown where included in the dataset. Entries may change, and an entry is not proof that a player will appear in the main draw or play a match.</p>
   </article>
-
   <article class="card">
     <h2>Limitations</h2>
     <p>This is an independent information project, not an official live scoring or tournament entry service. Data may contain omissions or errors. If you spot an issue, please use the Contact page.</p>
@@ -852,36 +765,31 @@ footer a {margin:0 7px}
 </main>
 </section>
 
-<!-- BRITISH TENNIS GUIDE -->
+<!-- GUIDE -->
 <section id="guide" class="page-section">
 <main>
   <article class="intro">
     <div>
       <h2>British Professional Tennis Guide</h2>
-      <p class="subtext muted">A practical introduction to the tours and tournament levels represented in the British Tennis Players tracker.</p>
+      <p class="subtext muted">A practical introduction to the tours and tournament levels represented in the tracker.</p>
     </div>
   </article>
-
   <article class="card">
     <h2>Professional tennis is played across several tours</h2>
-    <p>The professional game is not limited to the biggest televised tournaments. Players build and maintain their careers across a calendar of events at different levels. Main-tour events attract the highest-ranked fields, while Challenger and ITF events provide important competitive opportunities for players developing their rankings and experience.</p>
+    <p>The professional game is not limited to the biggest televised tournaments. Players compete across a calendar of events at different levels. Main-tour events attract the highest-ranked fields, while Challenger and ITF events provide important competitive opportunities for players developing their rankings and experience.</p>
   </article>
-
   <article class="card">
     <h2>ATP Tour and ATP Challenger Tour</h2>
     <p>The ATP Tour is the men's top-level professional circuit. The ATP Challenger Tour sits below it and provides ranking points and competition for players working towards the main tour or seeking to improve their position.</p>
   </article>
-
   <article class="card">
     <h2>WTA Tour and ITF World Tennis Tour</h2>
     <p>The WTA Tour is the women's top-level professional circuit. The ITF World Tennis Tour provides a pathway of professional events at different levels. W-number labels such as W50 or W75 identify event categories on the women's ITF circuit.</p>
   </article>
-
   <article class="card">
     <h2>Main draw, qualifying and entries</h2>
     <p>A player listed in qualifying is not yet in the main draw. Qualifying is a separate stage in which players compete for places in the main tournament. Entry lists can change before an event begins, and players may withdraw or not ultimately take part.</p>
   </article>
-
   <article class="card">
     <h2>How to use this tracker</h2>
     <p>Start with the three-week schedule to get an overview. Search for a player or event, narrow the list using the ranking filter, or use the individual week buttons to focus on one part of the calendar.</p>
@@ -906,32 +814,27 @@ footer a {margin:0 7px}
   <article class="intro">
     <div>
       <h2>Privacy Policy</h2>
-      <p class="subtext muted">Information about privacy, cookies and third-party advertising on British Tennis Players.</p>
+      <p class="subtext muted">Information about privacy, cookies and third-party advertising.</p>
     </div>
   </article>
-
   <article class="card">
     <h2>About this policy</h2>
     <p>This page explains, in general terms, how privacy may apply when you visit British Tennis Players. The website is an independent information project and does not currently provide visitor accounts, subscriptions or a form for submitting personal information. Technical information may still be processed by the hosting provider and services used to deliver or protect the website.</p>
   </article>
-
   <article class="card">
     <h2>Advertising and cookies</h2>
     <p>This website includes Google AdSense advertising code. Google and its advertising partners may use cookies or similar technologies to store or access information on your device, deliver advertisements and measure advertising performance. Personalised advertising and consent options depend on your location and the settings presented to you.</p>
     <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google's explanation of data use on partner sites</a></p>
     <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a></p>
   </article>
-
   <article class="card">
     <h2>Your choices and regional requirements</h2>
     <p>Cookie and advertising consent requirements vary by jurisdiction. The site owner should ensure that an appropriate Google-certified consent management platform is configured for the regions and advertising products being used. You can also configure your browser to block or delete cookies; some features may not work as intended.</p>
   </article>
-
   <article class="card">
     <h2>External websites</h2>
     <p>This site links to third-party services, including social media and official tennis organisations. Those services operate under their own privacy policies and terms. This policy does not cover their websites or services.</p>
   </article>
-
   <article class="card">
     <h2>Questions</h2>
     <p>For privacy questions about this independent project, contact <a href="https://x.com/BritishTennisUp" target="_blank" rel="noopener noreferrer">BritishTennisUp on X</a>.</p>
@@ -955,11 +858,9 @@ footer a {margin:0 7px}
 </footer>
 
 <script>
-/*
-  PLAYER DATA
-
-  This is the dataset carried over from the previous version.
-  Update ranking and event information before presenting it as current.
+/* PLAYER DATA
+   Carried over from the previous version.
+   Update rankings and tournament entries before treating them as current.
 */
 
 const players = {
@@ -1002,21 +903,12 @@ women: [
 ]
 };
 
-const state = {
-  gender:"men",
-  view:"threeweek",
-  week:"this"
-};
-
+const state = {gender:"men",view:"threeweek",week:"this"};
 const el = id => document.getElementById(id);
 
 function safe(value) {
   return String(value == null ? "—" : value).replace(/[&<>"']/g,ch => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
 
@@ -1053,9 +945,7 @@ function filtered() {
 
     const scheduleOK =
       state.view === "schedule" ? p[key] !== "—" :
-      state.view === "threeweek" ?
-      [p.thisEvent,p.nextEvent,p.laterEvent].some(e => e !== "—") :
-      true;
+      [p.thisEvent,p.nextEvent,p.laterEvent].some(e => e !== "—");
 
     return rankOK && textOK && scheduleOK;
   });
@@ -1071,16 +961,12 @@ function filtered() {
 function render() {
   const list = filtered();
   const gender = state.gender === "men" ? "Men's" : "Women's";
-
-  const weekLabel =
-    state.week === "this" ? "This week" :
+  const weekLabel = state.week === "this" ? "This week" :
     state.week === "next" ? "Next week" : "Following week";
-
   const three = state.view === "threeweek";
 
   el("heading").textContent =
     gender+(three ? " three-week schedule" : " schedule · "+weekLabel);
-
   el("tableTitle").textContent =
     gender+(three ? " three-week schedule" : " schedule · "+weekLabel);
 
@@ -1098,31 +984,25 @@ function render() {
 
     const cell = event => {
       if (!event || event === "—") return '<span class="muted">—</span>';
-
       const level = tourLevel(event);
       const cls = level === "Challenger" ? "challenger" :
         level === "ITF" ? "itf" : "atp";
-
       return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
         '<div class="event">'+safe(event)+'</div>';
     };
 
     el("rows").innerHTML = list.map(p =>
-      '<tr>'+
-      '<td class="player">'+safe(p.name)+'</td>'+
+      '<tr><td class="player">'+safe(p.name)+'</td>'+
       '<td class="rank">'+safe(p.rank)+'</td>'+
       '<td class="age">'+safe(p.age)+'</td>'+
       '<td>'+cell(p.thisEvent)+'</td>'+
       '<td>'+cell(p.nextEvent)+'</td>'+
-      '<td>'+cell(p.laterEvent)+'</td>'+
-      '</tr>'
+      '<td>'+cell(p.laterEvent)+'</td></tr>'
     ).join("");
 
   } else {
     const key = eventKey();
-
     el("count").textContent = list.length+" entries";
-
     el("columns").innerHTML =
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
 
@@ -1130,16 +1010,13 @@ function render() {
       const level = tourLevel(p[key]);
       const cls = level === "Challenger" ? "challenger" :
         level === "ITF" ? "itf" : "atp";
-
-      return '<tr>'+
-        '<td class="player">'+safe(p.name)+'</td>'+
+      return '<tr><td class="player">'+safe(p.name)+'</td>'+
         '<td class="rank">'+safe(p.rank)+'</td>'+
         '<td class="age">'+safe(p.age)+'</td>'+
         '<td>'+(level === "—" ? "—" :
         '<span class="badge '+cls+'">'+safe(level)+'</span>')+'</td>'+
         '<td class="event">'+safe(p[key])+'</td>'+
-        '<td>'+safe(weekLabel)+'</td>'+
-        '</tr>';
+        '<td>'+safe(weekLabel)+'</td></tr>';
     }).join("");
   }
 
@@ -1195,7 +1072,6 @@ document.querySelectorAll("[data-view]").forEach(b =>
 /* About dialog */
 
 const dialog = el("aboutDialog");
-
 el("aboutOpen").addEventListener("click",() => dialog.showModal());
 el("aboutClose").addEventListener("click",() => dialog.close());
 
@@ -1203,36 +1079,51 @@ dialog.addEventListener("click",e => {
   if (e.target === dialog) dialog.close();
 });
 
-/* Page navigation */
+/* Robust page navigation */
 
 function showPage(page) {
+  const target = document.getElementById(page);
+
+  if (!target || !target.classList.contains("page-section")) {
+    page = "home";
+  }
+
   document.querySelectorAll(".page-section").forEach(section => {
-    section.classList.toggle("active",section.id === page);
+    section.classList.remove("active");
   });
+
+  document.getElementById(page).classList.add("active");
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* Attach navigation handlers */
+
 document.querySelectorAll("[data-page]").forEach(link => {
-  link.addEventListener("click",event => {
+  link.addEventListener("click",function(event) {
     event.preventDefault();
-    const page = link.dataset.page;
+
+    const page = this.getAttribute("data-page");
+    if (!page) return;
+
     history.pushState(null,"","#"+page);
     showPage(page);
   });
 });
 
-window.addEventListener("popstate",() => {
-  const page = location.hash.replace("#","") || "home";
-  showPage(document.getElementById(page) ? page : "home");
+/* Browser back and forward */
+
+window.addEventListener("popstate",function() {
+  const page = window.location.hash.substring(1) || "home";
+  showPage(page);
 });
 
-/* Initial page */
+/* Load the correct section on refresh */
 
-const initialPage = location.hash.replace("#","") || "home";
-showPage(document.getElementById(initialPage) ? initialPage : "home");
+const initialPage = window.location.hash.substring(1) || "home";
+showPage(initialPage);
+
 render();
-
 </script>
 
 </body>
