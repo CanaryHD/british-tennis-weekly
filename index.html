@@ -634,7 +634,7 @@ footer a {margin:0 7px}
   </article>
   <article class="card">
     <h2>Player coverage</h2>
-    <p>The player list is curated for this project. The men's list includes players with at least one supplied entry for an ATP Tour or ATP Challenger tournament at 50 level or above. The women's list uses the stated WTA and W50-plus coverage criteria.</p>
+    <p>The men's list includes players with at least one supplied entry for an ATP Tour or ATP Challenger tournament at 50 level or above. The women's list uses the stated WTA and W50-plus coverage criteria.</p>
   </article>
   <article class="card">
     <h2>Rankings</h2>
@@ -743,7 +743,7 @@ footer a {margin:0 7px}
 <script>
 /* PLAYER DATA
    Men's entries: only players with an ATP Tour or Challenger 50+ entry.
-   Rankings and ages are taken from the supplied source table.
+   Rankings and ages are from the supplied source table.
    Women's entries are retained from the previous version.
 */
 
@@ -799,13 +799,16 @@ function eventKey() {
     state.week === "next" ? "nextEvent" : "laterEvent";
 }
 
+/* ATP events are blue; every other men's entry is purple Challenger */
+
 function tourLevel(event) {
   if (!event || event === "—") return "—";
   if (event.startsWith("ATP ")) return "ATP Tour";
-  if (event.startsWith("Ch ")) return "Challenger";
-  if (/WTA/i.test(event)) return "WTA";
-  if (/^W\d+\b/i.test(event)) return "ITF";
-  return "—";
+  return "Challenger";
+}
+
+function badgeClass(level) {
+  return level === "ATP Tour" ? "atp" : "challenger";
 }
 
 function filtered() {
@@ -865,10 +868,13 @@ function render() {
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>This week</th><th>Next week</th><th>Following week</th></tr>";
 
     const cell = event => {
-      if (!event || event === "—") return '<span class="muted">—</span>';
+      if (!event || event === "—") {
+        return '<span class="muted">—</span>';
+      }
+
       const level = tourLevel(event);
-      const cls = level === "Challenger" ? "challenger" :
-        level === "ITF" ? "itf" : "atp";
+      const cls = badgeClass(level);
+
       return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
         '<div class="event">'+safe(event)+'</div>';
     };
@@ -890,8 +896,8 @@ function render() {
 
     el("rows").innerHTML = list.map(p => {
       const level = tourLevel(p[key]);
-      const cls = level === "Challenger" ? "challenger" :
-        level === "ITF" ? "itf" : "atp";
+      const cls = badgeClass(level);
+
       return '<tr><td class="player">'+safe(p.name)+'</td>'+
         '<td class="rank">'+safe(p.rank)+'</td>'+
         '<td class="age">'+safe(p.age)+'</td>'+
