@@ -564,7 +564,7 @@ footer a {margin:0 7px}
     </div>
     <h1>British Tennis Players</h1>
     <div class="header-tagline">INDEPENDENT TENNIS DATA PROJECT</div>
-    <p>Rankings and tournament entries for British players across the professional tours.</p>
+    <p>Rankings and tournat entries for British players across the professional tours.</p>
   </div>
 </header>
 
@@ -606,8 +606,8 @@ footer a {margin:0 7px}
 <main>
   <div class="intro">
     <div>
-      <h2 id="heading">Men's three-week schedule</h2>
-      <p class="subtext muted">Explore rankings and tournament entries for selected British players competing on the professional tours. Search players, filter rankings and follow upcoming events.</p>
+      <h2 id="heading">'s three-week schedule</h2>
+      <p class="subtext muted">Explore rankings and tournat entries for selected British players competing on the professional tours. Search players, filter rankings and follow upcoming events.</p>
     </div>
     <button type="button" class="about-button" id="aboutOpen">ⓘ What is this page?</button>
   </div>
@@ -618,25 +618,25 @@ footer a {margin:0 7px}
       <button type="button" class="about-close" id="aboutClose">Close ✕</button>
     </div>
     <div class="dialog-body">
-      <p>This page brings together British players' world rankings and tournament entries for this week, next week and the following week.</p>
+      <p>This page brings together British players' world rankings and tournat entries for this week, next week and the following week.</p>
       <ul>
-        <li><strong>Men:</strong> ATP Tour and ATP Challenger events, including qualifying entries where supplied.</li>
-        <li><strong>Women:</strong> WTA Tour and ITF World Tennis Tour events at W50 level and above.</li>
+        <li><strong>:</strong> ATP Tour and ATP Challenger events, including qualifying entries where supplied.</li>
+        <li><strong>Wo:</strong> WTA Tour and ITF World Tennis Tour events at W50 level and above.</li>
         <li><strong>Explore:</strong> switch categories, search players, filter rankings and view the schedule.</li>
       </ul>
-      <p class="dialog-footnote">Rankings and schedules can change. Check official tour and tournament sources for confirmation.</p>
+      <p class="dialog-footnote">Rankings and schedules can change. Check official tour and tournat sources for confirmation.</p>
     </div>
   </dialog>
 
   <div class="controls-row">
-    <button class="nav-btn active" data-gender="men" aria-pressed="true">Men</button>
-    <button class="nav-btn" data-gender="women" aria-pressed="false">Women</button>
+    <button class="nav-btn active" data-gender="" aria-pressed="true"></button>
+    <button class="nav-btn" data-gender="wo" aria-pressed="false">Wo</button>
   </div>
 
   <div class="filters">
     <div>
-      <label for="search">Search player or tournament</label>
-      <input id="search" type="search" placeholder="Search a player or tournament…">
+      <label for="search">Search player or tournat</label>
+      <input id="search" type="search" placeholder="Search a player or tournat…">
     </div>
     <div>
       <label for="ranking">Ranking filter</label>
@@ -665,7 +665,7 @@ footer a {margin:0 7px}
 
   <section class="table-wrap" aria-live="polite">
     <div class="table-head">
-      <div class="table-title" id="tableTitle">Men's three-week schedule</div>
+      <div class="table-title" id="tableTitle">'s three-week schedule</div>
       <div class="count" id="count">Loading players...</div>
     </div>
     <div class="table-scroll">
@@ -682,14 +682,14 @@ footer a {margin:0 7px}
   <article class="content-card">
     <h2>Following British tennis beyond the headlines</h2>
     <p>British Tennis Players is an independent project designed to make it easier to follow British players across the professional tennis tours. National coverage often focuses on a small number of leading names, while many other British players compete week after week on the ATP Challenger Tour and ITF World Tennis Tour.</p>
-    <p>This tracker brings selected players and their tournament entries together in one searchable place. Use it to discover players, compare the range of events represented and follow their progress.</p>
-    <p>The table is a practical overview, not an official ranking list or live scoring service. Tournament entries can change, and an entry is not a guarantee that a player will compete.</p>
+    <p>This tracker brings selected players and their tournat entries together in one searchable place. Use it to discover players, compare the range of events represented and follow their progress.</p>
+    <p>The table is a practical overview, not an official ranking list or live scoring service. Tournat entries can change, and an entry is not a guarantee that a player will compete.</p>
   </article>
 
   <div class="content-grid">
     <article class="content-card">
       <h2>What the tracker covers</h2>
-      <p>The men's section focuses on ATP Tour and ATP Challenger events. The women's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above.</p>
+      <p>The 's section focuses on ATP Tour and ATP Challenger events. The wo's section includes WTA Tour events and ITF World Tennis Tour events at W50 level and above.</p>
       <div class="content-links"><a href="#methodology" data-page="methodology">How the data works</a></div>
     </article>
     <article class="content-card">
@@ -864,31 +864,29 @@ footer a {margin:0 7px}
 */
 
 const players = {
+
 men: [
-{name:"Arthur Fery",rank:32,age:24,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
-{name:"Cameron Norrie",rank:45,age:31,thisEvent:"ATP Masters 1000 Paris",nextEvent:"ATP 250 Stockholm",laterEvent:"—"},
-{name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
-{name:"Toby Samuel",rank:97,age:24,thisEvent:"Ch 100 Bratislava",nextEvent:"—",laterEvent:"Ch 125 Helsinki"},
-{name:"Jan Choinski",rank:113,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"Ch 125 Metz"},
-{name:"Jack Pinnington Jones",rank:190,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville",laterEvent:"—"},
-{name:"Liam Broady",rank:212,age:32,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
-{name:"Harry Wendelken",rank:213,age:24,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville",laterEvent:"Ch 50 Champaign"},
-{name:"Henry Searle",rank:217,age:20,thisEvent:"—",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
-{name:"Felix Gill",rank:228,age:24,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Hersonissos",laterEvent:"—"},
-{name:"Billy Harris",rank:232,age:31,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Matsuyama",laterEvent:"Ch 75 Kobe"},
-{name:"Jay Clarke",rank:241,age:28,thisEvent:"Ch 50 Taranto",nextEvent:"Ch 50 Monastir",laterEvent:"—"},
-{name:"Max Basing",rank:259,age:24,thisEvent:"—",nextEvent:"Ch 75 Matsuyama",laterEvent:"—"},
-{name:"Charles Broom",rank:264,age:28,thisEvent:"Ch 100 Taipei",nextEvent:"Ch 75 Brisbane",laterEvent:"Ch 75 Sydney"},
-{name:"Alastair Gray",rank:270,age:28,thisEvent:"Ch 75 Charlottesville",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
-{name:"Ollie Tarvet",rank:275,age:23,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"Ch 50 Champaign"},
-{name:"Giles Hussey",rank:330,age:29,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
-{name:"Lui Maxted",rank:428,age:22,thisEvent:"—",nextEvent:"Ch 75 Knoxville Qualifying",laterEvent:"—"},
-{name:"Emile Hudd",rank:466,age:26,thisEvent:"Ch 75 Charlottesville Qualifying",nextEvent:"—",laterEvent:"—"},
-{name:"Johannus Monday",rank:509,age:24,thisEvent:"—",nextEvent:"Ch 50 Hersonissos Qualifying",laterEvent:"—"},
-{name:"Ryan Peniston",rank:886,age:30,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"},
-{name:"Marcus Walters",rank:898,age:28,thisEvent:"Ch 50 Taranto Qualifying",nextEvent:"—",laterEvent:"—"}
+  {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+  {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
+  {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+  {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+  {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+  {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+  {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+  {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
+  {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+  {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+  {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
 ],
-women: [
+women: 
 {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
 {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
 {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
