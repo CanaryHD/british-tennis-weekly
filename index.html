@@ -92,7 +92,6 @@ h1 {
   letter-spacing:-.055em;
   line-height:1.08;
   margin:0;
-  text-transform:uppercase;
 }
 
 .header-tagline {
@@ -693,22 +692,6 @@ footer a {margin:0 7px}
     </button>
   </div>
 
-  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
-    <div class="dialog-head">
-      <h2 id="aboutTitle">About British Tennis Players</h2>
-      <button type="button" class="about-close" id="aboutClose">Close ✕</button>
-    </div>
-    <div class="dialog-body">
-      <p>This page brings together British players' world rankings and their tournament entries for <strong>this week, next week and the following week</strong>.</p>
-      <ul>
-        <li><strong>Men:</strong> ATP Tour and ATP Challenger events only, including qualifying entries.</li>
-        <li><strong>Women:</strong> WTA Tour events and ITF World Tennis Tour events at <strong>W50 level and above</strong>, including qualifying entries.</li>
-        <li><strong>Explore the schedule:</strong> switch between Men and Women, choose a week, search for a player or tournament, filter by ranking, and sort the list.</li>
-      </ul>
-      <p class="dialog-footnote">Rankings and schedules are based on the data supplied for this page and have not been independently verified. Tournament entries can change, so check the relevant tournament source for the latest confirmation.</p>
-    </div>
-  </dialog>
-
   <div class="controls-row" aria-label="Player category">
     <button type="button" class="nav-btn active" data-gender="men" aria-pressed="true">Men</button>
     <button type="button" class="nav-btn" data-gender="women" aria-pressed="false">Women</button>
@@ -975,7 +958,7 @@ footer a {margin:0 7px}
 /*
   PLAYER DATA
 
-  This is the dataset carried over from the existing website.
+  This is the dataset carried over from the previous version.
   Update ranking and event information before presenting it as current.
 */
 
