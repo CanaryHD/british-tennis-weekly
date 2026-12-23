@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,6 @@
 <meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://britishtennisplayers.netlify.app/">
-
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
 <style>
@@ -385,6 +383,8 @@ tbody tr:last-child td {border-bottom:0}
 
 .atp {background:#e6efff;color:#214f9c}
 .challenger {background:#eee9ff;color:#6042a2}
+.wta {background:#e6efff;color:#214f9c}
+.wta-challenger {background:#eee9ff;color:#6042a2}
 .itf {background:#e7f7ef;color:#14734b}
 .event {font-weight:750;color:#1c477f;margin-top:6px}
 .empty {padding:28px;text-align:center;color:var(--muted)}
@@ -741,48 +741,41 @@ footer a {margin:0 7px}
 </footer>
 
 <script>
-/* PLAYER DATA
-   Men's entries: only players with an ATP Tour or Challenger 50+ entry.
-   Rankings and ages are from the supplied source table.
-   Women's entries are retained from the previous version.
-*/
+/* PLAYER DATA */
 
 const players = {
-men: [
-  {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-  {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
-  {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-  {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-  {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-  {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-  {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-  {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
-  {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-  {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-  {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
-],
+  men: [
+    {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+    {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
+    {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+    {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+    {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+    {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+    {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+    {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
+    {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+    {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+    {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
+  ],
 
-women: [
-  {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
-  {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
-  {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
-  {name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
-  {name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
-  {name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
-  {name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
-  {name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
-  {name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
-  {name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
-  {name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
-]
+  women: [
+    {name:"Katie Boulter",rank:49,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Brisbane"},
+    {name:"Sonay Kartal",rank:51,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Auckland"},
+    {name:"Harriet Dart",rank:86,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Auckland"},
+    {name:"Fran Jones",rank:96,age:26,thisEvent:"—",nextEvent:"—",laterEvent:"United Cup"},
+    {name:"Emma Raducanu",rank:107,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"United Cup"},
+    {name:"Katie Swan",rank:140,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"},
+    {name:"Alicia Dudeney",rank:202,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"},
+    {name:"Heather Watson",rank:325,age:34,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"}
+  ]
 };
 
 const state = {gender:"men",view:"threeweek",week:"this"};
@@ -799,16 +792,37 @@ function eventKey() {
     state.week === "next" ? "nextEvent" : "laterEvent";
 }
 
-/* ATP events are blue; every other men's entry is purple Challenger */
+/* Tour classification */
 
-function tourLevel(event) {
+function tourLevel(event, gender) {
   if (!event || event === "—") return "—";
-  if (event.startsWith("ATP ")) return "ATP Tour";
-  return "Challenger";
+
+  if (gender === "men") {
+    return event.startsWith("ATP ") ? "ATP Tour" : "Challenger";
+  }
+
+  if (/^WTA125/i.test(event)) return "WTA Challenger";
+  if (/^WTA/i.test(event) || event === "United Cup") return "WTA Tour";
+  if (/^W\d+/i.test(event)) return "ITF";
+
+  return "—";
 }
 
 function badgeClass(level) {
-  return level === "ATP Tour" ? "atp" : "challenger";
+  switch (level) {
+    case "ATP Tour":
+      return "atp";
+    case "Challenger":
+      return "challenger";
+    case "WTA Tour":
+      return "wta";
+    case "WTA Challenger":
+      return "wta-challenger";
+    case "ITF":
+      return "itf";
+    default:
+      return "";
+  }
 }
 
 function filtered() {
@@ -872,7 +886,7 @@ function render() {
         return '<span class="muted">—</span>';
       }
 
-      const level = tourLevel(event);
+      const level = tourLevel(event,state.gender);
       const cls = badgeClass(level);
 
       return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
@@ -895,7 +909,7 @@ function render() {
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
 
     el("rows").innerHTML = list.map(p => {
-      const level = tourLevel(p[key]);
+      const level = tourLevel(p[key],state.gender);
       const cls = badgeClass(level);
 
       return '<tr><td class="player">'+safe(p.name)+'</td>'+
