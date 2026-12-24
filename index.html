@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c78">
 <title>British Tennis Players | Rankings & Tournament Schedule</title>
-<meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
-<meta name="robots" content="index,follow">
+<meta name="description" content="Follow British professional tennis players, rankings and tournament entries.">
 <link rel="canonical" href="https://britishtennisplayers.netlify.app/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
@@ -31,280 +30,147 @@ body {
 header {
   position:relative;
   overflow:hidden;
-  background:linear-gradient(115deg,#071d49 0%,#123d83 58%,#1c5ab2 100%);
+  background:linear-gradient(115deg,#071d49,#123d83 58%,#1c5ab2);
   padding:34px 22px 48px;
   color:white;
 }
 header:before {
   content:"";
   position:absolute;
-  width:360px;
-  height:360px;
+  width:360px;height:360px;
   border:34px solid rgba(255,255,255,.06);
   border-radius:50%;
-  right:-95px;
-  top:-190px;
+  right:-95px;top:-190px;
 }
 .header-inner,main,footer,.banner-inner,.nav-inner,.publisher-content {
-  max-width:1260px;
-  margin-left:auto;
-  margin-right:auto;
+  max-width:1260px;margin-left:auto;margin-right:auto;
 }
 .header-inner {position:relative;z-index:1}
 .eyebrow {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  color:#dce8ff;
-  letter-spacing:.15em;
-  font-size:.7rem;
-  font-weight:800;
-  text-transform:uppercase;
-  margin-bottom:12px;
+  display:flex;align-items:center;gap:11px;
+  color:#dce8ff;letter-spacing:.15em;
+  font-size:.7rem;font-weight:800;
+  text-transform:uppercase;margin-bottom:12px;
 }
 .logo {
-  display:grid;
-  place-items:center;
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  background:white;
-  color:#123d83;
-  font-weight:950;
+  display:grid;place-items:center;width:38px;height:38px;
+  border-radius:12px;background:white;color:#123d83;font-weight:950;
 }
 h1 {
   font-size:clamp(2.1rem,5vw,3.25rem);
-  letter-spacing:-.055em;
-  line-height:1.08;
-  margin:0;
+  letter-spacing:-.055em;line-height:1.08;margin:0;
 }
 .header-tagline {
-  margin:12px 0 0;
-  color:#bcd3ff;
-  font-size:.72rem;
-  font-weight:850;
-  letter-spacing:.17em;
+  margin:12px 0 0;color:#bcd3ff;
+  font-size:.72rem;font-weight:850;letter-spacing:.17em;
 }
-header p {
-  max-width:690px;
-  color:#dce7fb;
-  font-size:1rem;
-  line-height:1.65;
-  margin:11px 0 0;
-}
+header p {max-width:690px;color:#dce7fb;font-size:1rem;line-height:1.65;margin:11px 0 0}
 .creator-banner,.donate-banner {
   padding:14px 18px;
-  background:linear-gradient(110deg,#eaf1ff 0%,#f7f9ff 52%,#fff 100%);
+  background:linear-gradient(110deg,#eaf1ff,#f7f9ff 52%,#fff);
 }
 .donate-banner {padding-top:0}
 .banner-inner {
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:16px 19px;
-  border:1px solid #d7e3f7;
-  border-radius:16px;
-  background:linear-gradient(115deg,#0a2456 0%,#174ea6 75%,#2163bd 100%);
-  color:white;
-  box-shadow:0 8px 22px rgba(14,48,103,.15);
+  display:flex;align-items:center;gap:14px;
+  padding:16px 19px;border:1px solid #d7e3f7;border-radius:16px;
+  background:linear-gradient(115deg,#0a2456,#174ea6 75%,#2163bd);
+  color:white;box-shadow:0 8px 22px rgba(14,48,103,.15);
 }
 .banner-icon {
-  display:grid;
-  place-items:center;
-  flex:0 0 46px;
-  height:46px;
-  border-radius:14px;
-  background:white;
-  color:#123c78;
-  font-size:1.35rem;
-  font-weight:900;
+  display:grid;place-items:center;flex:0 0 46px;height:46px;
+  border-radius:14px;background:white;color:#123c78;
+  font-size:1.35rem;font-weight:900;
 }
 .banner-copy {display:block;min-width:0}
 .banner-copy strong {display:block;font-size:1rem}
 .banner-sub {display:block;color:#e0eaff;font-size:.81rem;margin-top:3px}
 .banner-action {
-  margin-left:auto;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:14px 20px;
-  min-width:210px;
-  min-height:54px;
-  border:1px solid white;
-  border-radius:15px;
-  background:white;
-  color:#123c78;
-  text-decoration:none;
-  font-size:.88rem;
-  font-weight:900;
-  white-space:nowrap;
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 20px;min-width:210px;min-height:54px;
+  border:1px solid white;border-radius:15px;background:white;color:#123c78;
+  text-decoration:none;font-size:.88rem;font-weight:900;white-space:nowrap;
 }
 .banner-action:hover {background:#edf3ff}
 nav {background:white;border-bottom:1px solid var(--line)}
-.nav-inner {
-  padding:12px 18px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px 22px;
-}
-nav a,footer a {
-  color:var(--blue);
-  font-weight:750;
-  text-decoration:none;
-  font-size:.9rem;
-}
+.nav-inner {padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 22px}
+nav a,footer a {color:var(--blue);font-weight:750;text-decoration:none;font-size:.9rem}
 nav a:hover,footer a:hover {text-decoration:underline}
 main {padding:26px 18px 42px}
 .intro {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:12px;
-  flex-wrap:wrap;
-  background:white;
-  border:1px solid #e4eaf4;
-  border-radius:18px;
-  padding:22px 24px;
-  box-shadow:0 10px 28px #12305b0f;
-  margin-top:-8px;
+  display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;
+  background:white;border:1px solid #e4eaf4;border-radius:18px;
+  padding:22px 24px;box-shadow:0 10px 28px #12305b0f;margin-top:-8px;
 }
-h2 {
-  font-size:1.55rem;
-  letter-spacing:-.035em;
-  margin:0;
-  color:var(--navy);
-}
+h2 {font-size:1.55rem;letter-spacing:-.035em;margin:0;color:var(--navy)}
 .muted {color:var(--muted)}
 .subtext {margin:5px 0 0;font-size:.9rem;line-height:1.6}
 .about-button {
-  border:1px solid #cbd9ed;
-  background:white;
-  color:#173f7b;
-  border-radius:999px;
-  padding:8px 13px;
-  font-size:.8rem;
-  font-weight:800;
-  cursor:pointer;
+  border:1px solid #cbd9ed;background:white;color:#173f7b;
+  border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:800;cursor:pointer;
 }
 .about-dialog {
-  width:min(560px,calc(100% - 28px));
-  border:1px solid #dce5f2;
-  border-radius:18px;
-  padding:0;
-  color:var(--ink);
-  box-shadow:0 24px 80px #0416374d;
+  width:min(560px,calc(100% - 28px));border:1px solid #dce5f2;
+  border-radius:18px;padding:0;color:var(--ink);box-shadow:0 24px 80px #0416374d;
 }
 .about-dialog::backdrop {background:#05132b9e;backdrop-filter:blur(3px)}
 .dialog-head {
-  background:linear-gradient(115deg,#071d49,#174ea6);
-  color:white;
-  padding:18px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+  background:linear-gradient(115deg,#071d49,#174ea6);color:white;
+  padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
 .dialog-head h2 {font-size:1.2rem;color:white}
 .dialog-body {padding:20px 23px;line-height:1.7}
 .dialog-body ul {padding-left:21px}
 .dialog-footnote {
-  font-size:.82rem;
-  color:var(--muted);
-  background:#f2f6fc;
-  border-radius:9px;
-  padding:11px 13px;
+  font-size:.82rem;color:var(--muted);
+  background:#f2f6fc;border-radius:9px;padding:11px 13px;
 }
 .about-close {
-  border:1px solid #ffffff66;
-  background:#ffffff16;
-  color:white;
-  border-radius:8px;
-  padding:7px 11px;
-  font-weight:800;
-  cursor:pointer;
+  border:1px solid #ffffff66;background:#ffffff16;color:white;
+  border-radius:8px;padding:7px 11px;font-weight:800;cursor:pointer;
 }
 .controls-row {display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 12px}
 button,input,select {font:inherit}
 button {cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
-  outline:3px solid var(--red);
-  outline-offset:2px;
+  outline:3px solid var(--red);outline-offset:2px;
 }
 .nav-btn,.week-btn {
-  border:1px solid #dbe3ef;
-  background:white;
-  color:#3a4b64;
-  border-radius:10px;
-  min-height:44px;
-  padding:10px 16px;
-  font-size:.86rem;
-  font-weight:800;
+  border:1px solid #dbe3ef;background:white;color:#3a4b64;
+  border-radius:10px;min-height:44px;padding:10px 16px;font-size:.86rem;font-weight:800;
 }
 .nav-btn.active {
-  background:var(--navy);
-  border-color:var(--navy);
-  color:white;
+  background:var(--navy);border-color:var(--navy);color:white;
   box-shadow:inset 0 -3px 0 var(--red);
 }
 .week-btn[aria-pressed="true"] {
-  background:var(--blue);
-  border-color:var(--blue);
-  color:white;
+  background:var(--blue);border-color:var(--blue);color:white;
   box-shadow:inset 0 -3px 0 var(--red);
 }
 .filters {
-  display:grid;
-  grid-template-columns:minmax(220px,1.5fr) minmax(160px,.7fr) minmax(160px,.7fr);
-  gap:14px;
-  padding:17px;
-  background:white;
-  border:1px solid #e2e9f3;
-  border-radius:15px;
-  margin:16px 0;
+  display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(160px,.7fr) minmax(160px,.7fr);
+  gap:14px;padding:17px;background:white;border:1px solid #e2e9f3;
+  border-radius:15px;margin:16px 0;
 }
 label {display:block;font-size:.72rem;font-weight:850;color:#53647c;margin-bottom:6px}
 input,select {
-  width:100%;
-  min-height:45px;
-  padding:10px 12px;
-  border:1px solid #d5deeb;
-  border-radius:9px;
-  background:white;
-  color:var(--ink);
-  font-size:.9rem;
+  width:100%;min-height:45px;padding:10px 12px;border:1px solid #d5deeb;
+  border-radius:9px;background:white;color:var(--ink);font-size:.9rem;
 }
 .table-wrap {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:0 12px 30px #12305b12;
+  background:white;border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:0 12px 30px #12305b12;
 }
 .table-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:17px 19px;
-  border-bottom:1px solid #e5ebf4;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  flex-wrap:wrap;padding:17px 19px;border-bottom:1px solid #e5ebf4;
 }
 .table-title {font-weight:900;font-size:1rem}
 .count {background:var(--pale);color:#28538f;padding:5px 9px;border-radius:999px;font-size:.8rem;font-weight:750}
 .table-scroll {overflow-x:auto}
 table {border-collapse:collapse;width:100%;min-width:820px;font-size:.85rem}
 thead th {
-  text-align:left;
-  background:#edf3ff;
-  color:#29476f;
-  text-transform:uppercase;
-  letter-spacing:.045em;
-  font-size:.67rem;
-  padding:14px 13px;
-  white-space:nowrap;
+  text-align:left;background:#edf3ff;color:#29476f;text-transform:uppercase;
+  letter-spacing:.045em;font-size:.67rem;padding:14px 13px;white-space:nowrap;
 }
 tbody td {padding:14px 13px;border-bottom:1px solid #eef2f7;vertical-align:top}
 tbody tr:nth-child(even) {background:#fbfcff}
@@ -313,12 +179,8 @@ tbody tr:last-child td {border-bottom:0}
 .player {color:#102d5c;font-weight:850;white-space:nowrap}
 .rank,.age {font-weight:900;font-variant-numeric:tabular-nums}
 .badge {
-  display:inline-block;
-  border-radius:999px;
-  padding:4px 8px;
-  font-size:.69rem;
-  font-weight:850;
-  white-space:nowrap;
+  display:inline-block;border-radius:999px;padding:4px 8px;
+  font-size:.69rem;font-weight:850;white-space:nowrap;
 }
 .atp {background:#e6efff;color:#214f9c}
 .challenger {background:#eee9ff;color:#6042a2}
@@ -327,12 +189,8 @@ tbody tr:last-child td {border-bottom:0}
 .empty {padding:28px;text-align:center;color:var(--muted)}
 .publisher-content {padding:0 18px;margin:24px auto 38px}
 .content-card,.card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:clamp(20px,3vw,30px);
-  margin:18px 0;
-  box-shadow:0 5px 18px #0e30670b;
+  background:white;border:1px solid var(--line);border-radius:16px;
+  padding:clamp(20px,3vw,30px);margin:18px 0;box-shadow:0 5px 18px #0e30670b;
 }
 .content-card h2,.card h2 {font-size:1.4rem;margin:0 0 12px}
 .content-card p,.card p,.content-card li,.card li {color:#39475d;line-height:1.75}
@@ -340,104 +198,50 @@ tbody tr:last-child td {border-bottom:0}
 .content-grid .content-card {margin:0}
 .content-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
 .content-links a {
-  display:inline-block;
-  color:white;
-  background:var(--blue);
-  border-radius:9px;
-  padding:10px 14px;
-  text-decoration:none;
-  font-weight:750;
+  display:inline-block;color:white;background:var(--blue);border-radius:9px;
+  padding:10px 14px;text-decoration:none;font-weight:750;
 }
 .page-section {display:none}
 .page-section.active {display:block}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:.85rem;
-  padding:22px 18px 34px;
-}
+footer {text-align:center;color:var(--muted);font-size:.85rem;padding:22px 18px 34px}
 footer a {margin:0 7px}
 
 /* NEXT GEN WATCHLIST */
 .watchlist-intro {
-  background:linear-gradient(115deg,#071d49,#174ea6);
-  color:white;
-  border-radius:18px;
-  padding:28px;
-  margin-bottom:20px;
+  background:linear-gradient(115deg,#071d49,#174ea6);color:white;
+  border-radius:18px;padding:28px;margin-bottom:20px;
 }
 .watchlist-intro h2 {color:white;font-size:2rem}
 .watchlist-intro p {color:#dce7fb;max-width:700px}
 .watchlist-filter {
-  border:1px solid #dbe3ef;
-  background:white;
-  padding:10px 17px;
-  border-radius:999px;
-  font-weight:800;
-  color:#29476f;
+  border:1px solid #dbe3ef;background:white;padding:10px 17px;
+  border-radius:999px;font-weight:800;color:#29476f;
 }
-.watchlist-filter.active {
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-.watchlist-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-}
+.watchlist-filter.active {background:var(--navy);color:white;border-color:var(--navy)}
+.watchlist-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .watchlist-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px;
-  box-shadow:0 5px 18px #0e30670b;
+  background:white;border:1px solid var(--line);border-radius:16px;
+  padding:20px;box-shadow:0 5px 18px #0e30670b;
 }
-.watchlist-card h3 {
-  color:var(--navy);
-  margin:12px 0 0;
-  font-size:1.1rem;
-}
+.watchlist-card h3 {color:var(--navy);margin:12px 0 0;font-size:1.1rem}
 .watchlist-meta {color:var(--muted);font-size:.82rem;margin:6px 0 12px}
 .watchlist-card p {color:#39475d;font-size:.88rem;line-height:1.65}
 .watchlist-tag {
-  display:inline-block;
-  background:#e6efff;
-  color:#214f9c;
-  padding:5px 9px;
-  border-radius:999px;
-  font-size:.7rem;
-  font-weight:850;
+  display:inline-block;background:#e6efff;color:#214f9c;padding:5px 9px;
+  border-radius:999px;font-size:.7rem;font-weight:850;
 }
 .watchlist-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:14px;
-  padding-top:12px;
-  border-top:1px solid #edf1f7;
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;
+  padding-top:12px;border-top:1px solid #edf1f7;
 }
-.watchlist-links a {
-  color:#174ea6;
-  font-size:.78rem;
-  font-weight:800;
-  text-decoration:none;
-}
+.watchlist-links a {color:#174ea6;font-size:.78rem;font-weight:800;text-decoration:none}
 .watchlist-links a:hover {text-decoration:underline}
 .watchlist-empty {padding:30px;text-align:center;color:var(--muted)}
 .watchlist-note {
-  background:#f0f5ff;
-  border:1px solid #dce7f7;
-  border-radius:12px;
-  padding:14px 16px;
-  color:#40536f;
-  font-size:.83rem;
-  line-height:1.6;
-  margin-top:18px;
+  background:#f0f5ff;border:1px solid #dce7f7;border-radius:12px;
+  padding:14px 16px;color:#40536f;font-size:.83rem;line-height:1.6;margin-top:18px;
 }
-@media(max-width:850px) {
-  .watchlist-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:850px) {.watchlist-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px) {
   header {padding:27px 16px 42px}
   main {padding:20px 12px 30px}
@@ -454,9 +258,7 @@ footer a {margin:0 7px}
   .banner-copy {flex:1 1 calc(100% - 50px)}
   .banner-action {flex:0 0 100%;width:100%;min-width:0;min-height:44px;margin:0}
 }
-@media(max-width:550px) {
-  .watchlist-grid {grid-template-columns:1fr}
-}
+@media(max-width:550px) {.watchlist-grid {grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -588,7 +390,6 @@ footer a {margin:0 7px}
     <p>This tracker brings selected players and their tournament entries together in one searchable place. Use it to discover players, compare the range of events represented and follow their progress.</p>
     <p>The table is a practical overview, not an official ranking list or live scoring service. Tournament entries can change, and an entry is not a guarantee that a player will compete.</p>
   </article>
-
   <div class="content-grid">
     <article class="content-card">
       <h2>What the tracker covers</h2>
@@ -636,10 +437,8 @@ footer a {margin:0 7px}
     <div class="table-title" id="watchTitle">Men's Next Gen Watchlist</div>
     <div class="count" id="watchCount">0 players</div>
   </div>
-
   <div class="watchlist-grid" id="watchGrid"></div>
   <div class="watchlist-empty" id="watchEmpty" hidden>No players match your search.</div>
-
   <div class="watchlist-note">
     The watchlist is an editorial selection of British players to follow, not an official ranking or prediction. Junior and professional rankings change frequently; any ranking figures shown are dated snapshots.
   </div>
@@ -910,12 +709,9 @@ function render() {
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>This week</th><th>Next week</th><th>Following week</th></tr>";
 
     const cell = event => {
-      if (!event || event === "—") {
-        return '<span class="muted">—</span>';
-      }
+      if (!event || event === "—") return '<span class="muted">—</span>';
       const level = tourLevel(event);
-      const cls = badgeClass(level);
-      return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
+      return '<span class="badge '+badgeClass(level)+'">'+safe(level)+'</span>'+
         '<div class="event">'+safe(event)+'</div>';
     };
 
@@ -936,13 +732,11 @@ function render() {
 
     el("rows").innerHTML = list.map(p => {
       const level = tourLevel(p[key]);
-      const cls = badgeClass(level);
-
       return '<tr><td class="player">'+safe(p.name)+'</td>'+
         '<td class="rank">'+safe(p.rank)+'</td>'+
         '<td class="age">'+safe(p.age)+'</td>'+
         '<td>'+(level === "—" ? "—" :
-        '<span class="badge '+cls+'">'+safe(level)+'</span>')+'</td>'+
+        '<span class="badge '+badgeClass(level)+'">'+safe(level)+'</span>')+'</td>'+
         '<td class="event">'+safe(p[key])+'</td>'+
         '<td>'+safe(weekLabel)+'</td></tr>';
     }).join("");
@@ -1000,7 +794,6 @@ document.querySelectorAll("[data-view]").forEach(b =>
 const dialog = el("aboutDialog");
 el("aboutOpen").addEventListener("click",() => dialog.showModal());
 el("aboutClose").addEventListener("click",() => dialog.close());
-
 dialog.addEventListener("click",e => {
   if (e.target === dialog) dialog.close();
 });
@@ -1014,10 +807,10 @@ const watchlist = [
     age:15,
     gender:"women",
     category:"Rising star",
-    description:"One of Britain's leading young prospects. Britton won both the 16U and 18U girls' singles titles at the 2026 Lexus Junior National Championships. She has also represented Great Britain in junior team competition.",
+    description:"A standout British junior who won both the 16U and 18U singles titles at the 2026 Lexus Junior National Championships, earning a place in Wimbledon women's qualifying.",
     links:[
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"},
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/daniella-britton/800665507/gbr/jt/s/overview/"},
+      {label:"LTA championship report",url:"https://www.lta.org.uk/news/2026/april/daniella-britton-and-mark-ceban-seal-18u-titles-at-the-2026-lexus-junior-national-championships/"}
     ]
   },
   {
@@ -1025,10 +818,10 @@ const watchlist = [
     age:19,
     gender:"men",
     category:"Breakthrough prospect",
-    description:"A promising British player who has progressed onto the professional circuit. Bonding reached an ATP singles ranking of 539 in December 2026 and was named Big 12 Freshman of the Year during his time at TCU.",
+    description:"A former top-eight ITF junior who finished runner-up in the 2025 Wimbledon boys' doubles. At TCU, he was named 2026 Big 12 Freshman of the Year and has begun winning professional titles.",
     links:[
-      {label:"ATP profile",url:"https://www.atptour.com/en/players/"},
-      {label:"TCU Tennis",url:"https://gofrogs.com/sports/mens-tennis"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/oliver-bonding/800544649/gbr/mt/S/overview/"},
+      {label:"TCU player profile",url:"https://gofrogs.com/sports/mens-tennis/roster/bonding-oliver/18547"}
     ]
   },
   {
@@ -1036,32 +829,32 @@ const watchlist = [
     age:17,
     gender:"men",
     category:"Rising star",
-    description:"A highly regarded British junior. Ceban won the 2026 18U Lexus Junior National Championships and previously won the prestigious Les Petits As tournament, one of the best-known events in international junior tennis.",
+    description:"One of Britain's leading juniors. He won the 2026 18U Lexus Junior National Championships, previously claimed the 16U title and is a Les Petits As champion.",
     links:[
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/mark-ceban/800646827/gbr/jt/S/overview/"},
+      {label:"LTA championship report",url:"https://www.lta.org.uk/news/2026/april/daniella-britton-and-mark-ceban-seal-18u-titles-at-the-2026-lexus-junior-national-championships/"}
     ]
   },
   {
     name:"Rhys Lawlor",
     age:17,
     gender:"men",
-    category:"Breakthrough prospect",
-    description:"A British junior with experience on the international junior and professional circuits. Lawlor reached the third round of the 2026 Wimbledon boys' singles, won an M25 doubles title and has committed to TCU for the 2027–28 season.",
+    category:"Rising star",
+    description:"A strong British junior who reached the third round of the 2026 Wimbledon boys' singles and the US Open boys' doubles semi-finals. He also won his first professional title in M25 doubles and is joining TCU in 2027–28.",
     links:[
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
-      {label:"TCU Tennis",url:"https://gofrogs.com/sports/mens-tennis"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/rhys-lawlor/800601948/gbr/jt/S/overview/"},
+      {label:"TCU signing announcement",url:"https://gofrogs.com/news/2026/12/18/mens-tennis-tcu-signs-british-no-2-junior-rhys-lawlor"}
     ]
   },
   {
     name:"Megan Knight",
     age:15,
     gender:"women",
-    category:"Rising star",
-    description:"A multiple-time British junior national champion. Knight won the 16U Lexus Junior National singles title in 2025, adding to earlier 12U and 14U national titles. She also won the 2026 18U girls' doubles title with Hollie Smart.",
+    category:"Breakthrough prospect",
+    description:"A multiple-time national champion who won the 16U Lexus Junior National singles title in 2025 and teamed up with Hollie Smart to win the 2026 18U girls' doubles title.",
     links:[
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"},
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/megan-knight/800668351/gbr/jt/s/overview/"},
+      {label:"LTA 16U championship report",url:"https://www.lta.org.uk/news/2025/april/megan-knight-and-aran-selvaraasan-lift-titles-at-2025-16u-lexus-junior-national-championships/"}
     ]
   },
   {
@@ -1069,10 +862,9 @@ const watchlist = [
     age:14,
     gender:"women",
     category:"Player to watch",
-    description:"A young British player competing on the international junior circuit. Her 2026 ITF junior results included 22 wins from 29 matches, giving her a strong base of competitive experience at a young age.",
+    description:"A young British junior beginning to build an international record. Her 2026 ITF junior profile showed 22 wins from 29 matches, a 76% win rate.",
     links:[
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+      {label:"ITF player profile",url:"https://www.world.tennis/en/players/isabella-rebel/800702286/gbr/jt/S/overview/"}
     ]
   },
   {
@@ -1080,10 +872,10 @@ const watchlist = [
     age:15,
     gender:"women",
     category:"Rising star",
-    description:"A British junior who has made an impression in European junior tennis. Zingg won two J30 Nairobi singles titles and reached No.2 in the Tennis Europe U14 rankings.",
+    description:"A Loughborough National Tennis Academy player who won back-to-back J30 Nairobi singles titles in 2025 and reached No.2 in the Tennis Europe U14 rankings.",
     links:[
-      {label:"Tennis Europe",url:"https://www.tenniseurope.org/"},
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/liv-zingg/800663836/gbr/jt/S/overview/"},
+      {label:"Loughborough academy profile",url:"https://www.lboro.ac.uk/sport/sports/tennis/national-tennis-academy/current-players/"}
     ]
   },
   {
@@ -1091,10 +883,10 @@ const watchlist = [
     age:17,
     gender:"women",
     category:"Player to watch",
-    description:"A British junior competing on the international circuit. Griffiths partnered Daniella Britton in the 2025 16U Lexus Junior National girls' doubles final and was listed among Britain's junior Wimbledon competitors in 2026.",
+    description:"A British junior competing internationally. She partnered Daniella Britton in the 2025 16U Lexus Junior National girls' doubles final and featured among Britain's junior Wimbledon competitors in 2026.",
     links:[
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/edie-griffiths/800664865/gbr/jt/S/overview/"},
+      {label:"LTA Junior Britwatch",url:"https://www.lta.org.uk/fan-zone/wimbledon-championships/news/junior-britwatch-which-british-junior-players-are-competing/"}
     ]
   },
   {
@@ -1102,24 +894,24 @@ const watchlist = [
     age:17,
     gender:"women",
     category:"Breakthrough prospect",
-    description:"A national junior champion with international experience. Smart won the 2024 16U Lexus Junior National singles and doubles titles, reached the 2026 J200 Las Vegas final and won the 2026 18U Junior Nationals girls' doubles title with Megan Knight.",
+    description:"A national junior champion who won the 2024 16U Lexus Junior National singles and doubles titles, reached the 2026 J200 Las Vegas final and won the 2026 18U girls' doubles title with Megan Knight.",
     links:[
-      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
-      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/hollie-smart/800661849/gbr/jt/S/overview/"},
+      {label:"Loughborough academy profile",url:"https://www.lboro.ac.uk/sport/sports/tennis/national-tennis-academy/current-players/"}
     ]
   },
 
-  /* EXPANDED PLAYER PROFILES */
+  /* EXPANDED PROFILES */
 
   {
     name:"Mika Stojsavljevic",
     age:18,
     gender:"women",
     category:"Rising star",
-    description:"One of Britain's most exciting young players. Mika made history in 2024 by becoming the first British girl in 15 years to win the US Open junior singles title, aged just 15. She reached No.5 in the ITF junior rankings before turning professional in 2025. Her senior progress has been impressive: she won the W35 Birmingham title in 2025, made her Wimbledon main-draw debut and recorded her first WTA Tour-level victory at the 2026 Hong Kong Open, beating former Grand Slam champion Sofia Kenin. She also made her Billie Jean King Cup debut in 2026, defeating Australia's Talia Gibson.",
+    description:"The 2024 US Open girls' singles champion, Mika became the first British girl in 15 years to win the title. She has since made her Wimbledon debut, won her first W35 title and recorded a WTA main-draw victory in 2026.",
     links:[
-      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/mika-stojsavljevic/"},
-      {label:"WTA profile",url:"https://www.wtatennis.com/players/333132/mika-stojsavljevic"}
+      {label:"WTA player profile",url:"https://www.wtatennis.com/players/333132/mika-stojsavljevic"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/mika-stojsavljevic/800645834/gbr/wt/S/overview/"}
     ]
   },
   {
@@ -1127,11 +919,11 @@ const watchlist = [
     age:17,
     gender:"women",
     category:"Rising star",
-    description:"A former junior world No.1 who has already achieved some remarkable things in senior tennis. Hannah won the prestigious 18U Orange Bowl in 2023 aged just 14. In 2025, she reached the French Open junior singles final, the US Open junior semi-finals and the Wimbledon junior quarter-finals. She became junior world No.1 in January 2026. Her transition to professional tennis has been particularly impressive: she won the W50 Leiria title and then captured the W100 Wrexham title in October 2026, becoming the youngest British player on record to win a women's singles title at W100 level or above. She also recorded her first WTA Tour main-draw victory in 2026.",
+    description:"A former junior world No.1 who won the 2023 Orange Bowl and reached the 2025 French Open junior final. She won the W50 Leiria and W100 Wrexham titles in 2026, becoming the youngest British winner at W100 level or above.",
     links:[
-      {label:"WTA profile",url:"https://www.wtatennis.com/players/333440/hannah-klugman"},
-      {label:"ITF profile",url:"https://www.world.tennis/en/players/hannah-klugman/800631038/gbr/jt/s/titles/"},
-      {label:"W100 Wrexham victory",url:"https://www.world.tennis/en/news-and-media/articles/im-a-different-player-klugman-wins-biggest-career-title-in-wrexham/"}
+      {label:"WTA player profile",url:"https://www.wtatennis.com/players/333440/hannah-klugman"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/hannah-klugman/800631038/gbr/wt/S/overview/"},
+      {label:"W100 Wrexham report",url:"https://www.world.tennis/en/news-and-media/articles/im-a-different-player-klugman-wins-biggest-career-title-in-wrexham/"}
     ]
   },
   {
@@ -1139,11 +931,11 @@ const watchlist = [
     age:23,
     gender:"women",
     category:"Breakthrough prospect",
-    description:"A Hove-born British player who enjoyed a remarkable breakthrough in 2026. Alicia played college tennis at the University of Florida between 2021 and 2025, reaching the NCAA doubles championship final four and earning All-SEC First Team honours. After turning professional, she won her first ITF singles title in 2025. Her 2026 season was a major step forward: she won six World Tennis Tour singles titles, including the W50 Nottingham title, and went unbeaten in all five finals she contested at the halfway point of the season. She made her WTA Tour main-draw debut at Nottingham and also played at Eastbourne and Wimbledon. She broke into the WTA top 200 in November 2026.",
+    description:"A former University of Florida standout who enjoyed a major breakthrough in 2026, winning six ITF singles titles, making her WTA main-draw debut and breaking into the WTA top 200.",
     links:[
-      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/alicia-dudeney/"},
-      {label:"WTA profile",url:"https://www.wtatennis.com/players/332152/name"},
-      {label:"2026 breakthrough season",url:"https://www.lta.org.uk/news/breakthrough-star-alicia-dudeney-leading-the-world-tennis-tour-in-2026/"}
+      {label:"WTA player profile",url:"https://www.wtatennis.com/players/332152/alicia-dudeney"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/alicia-dudeney/800478342/gbr/wt/S/overview/"},
+      {label:"LTA 2026 season report",url:"https://www.lta.org.uk/news/breakthrough-star-alicia-dudeney-leading-the-world-tennis-tour-in-2026/"}
     ]
   },
   {
@@ -1151,10 +943,10 @@ const watchlist = [
     age:20,
     gender:"men",
     category:"Rising star",
-    description:"A powerful left-handed player from Wolverhampton who made British tennis history in 2023 by becoming the first British boys' singles champion at Wimbledon for 61 years. He defeated Yaroslav Demin in the final. Henry turned professional in 2024 and is coached by former British No.1 Dan Evans. His 2026 season was a huge breakthrough: he won ATP Challenger titles in Dublin and Nottingham, alongside several ITF titles, including an M25 Heraklion victory. He has demonstrated particular strength on grass, with his serve and forehand among his key weapons. He is now establishing himself as a serious contender on the Challenger Tour.",
+    description:"The 2023 Wimbledon boys' singles champion, Henry became the first British winner in 61 years. The left-hander continued his progress in 2026 by claiming ATP Challenger titles in Dublin and Nottingham.",
     links:[
-      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/henry-searle/"},
-      {label:"Dublin Challenger title",url:"https://www.lta.org.uk/news/2026/june/henry-searle-lifts-first-atp-challenger-title-in-dublin/"}
+      {label:"ATP player profile",url:"https://www.atptour.com/en/players/henry-searle/s0tx/overview"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/henry-searle/800557725/gbr/mt/S/overview/"}
     ]
   },
   {
@@ -1162,11 +954,11 @@ const watchlist = [
     age:23,
     gender:"men",
     category:"Breakthrough prospect",
-    description:"A former Texas Christian University star who made the decision to turn professional in 2025 after earning two singles All-American honours. Jack had an outstanding start to his professional career, winning the Nottingham Challenger and Winston-Salem Challenger in 2025. He also reached the final at the Ilkley Challenger and made his Grand Slam main-draw debut at Wimbledon, where he defeated Tomas Martin Etcheverry in the first round. In 2026, he reached the quarter-finals of the Dallas Open after defeating world No.20 Flavio Cobolli, the biggest win of his career by ranking. He reached a career-high ATP ranking of No.132 in May 2026 and is now looking to establish himself inside the world's top 100.",
+    description:"A two-time college All-American at TCU who turned professional in 2025. He won Challenger titles in Nottingham and Winston-Salem, made his Wimbledon main-draw debut and reached a career-high ATP ranking of No.132 in 2026.",
     links:[
-      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/jack-pinnington-jones/"},
-      {label:"ATP player profile",url:"https://www.atptour.com/en/players/-/p0ht/bio"},
-      {label:"ATP feature: his rise",url:"https://www.atptour.com/en/news/pinnington-jones-dallas-2026-feature"}
+      {label:"ATP player profile",url:"https://www.atptour.com/en/players/jack-pinnington-jones/p0ht/overview"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/jack-pinnington-jones/800432109/gbr/mt/S/overview/"},
+      {label:"ATP feature",url:"https://www.atptour.com/en/news/pinnington-jones-dallas-2026-feature"}
     ]
   },
   {
@@ -1174,11 +966,10 @@ const watchlist = [
     age:23,
     gender:"men",
     category:"Breakthrough prospect",
-    description:"A former Texas Christian University player who has made a major breakthrough on the professional circuit. Lui's progress has been particularly impressive over the last two seasons, moving from an ATP ranking outside the top 1,000 to the top 300. His biggest breakthrough came in December 2026, when he won his first ATP Challenger singles title in Trnava, Slovakia. Remarkably, he followed it up by winning the next week's Challenger event in the same city, securing back-to-back titles and extending his winning run to 10 matches. The two victories helped him reach a career-high ATP ranking of No.260. He is one of the most interesting British players to watch heading into 2027.",
+    description:"A former TCU player who has made rapid progress on the professional circuit. He won back-to-back ATP Challenger titles in Trnava in December 2026, reaching a career-high ranking of No.260.",
     links:[
-      {label:"ITF player profile",url:"https://www.world.tennis/en/players/lui-maxted/800491690/gbr/mt/S/overview/"},
-      {label:"First Challenger title",url:"https://www.lta.org.uk/news/lui-maxted-wins-first-atp-challenger-title-in-trnava"},
-      {label:"Second Challenger title",url:"https://www.lta.org.uk/news/lui-maxted-seals-back-to-back-atp-challenger-titles-in-slovakia"}
+      {label:"ATP player profile",url:"https://www.atptour.com/en/players/lui-maxted/m0nj/overview"},
+      {label:"ITF player profile",url:"https://www.itftennis.com/en/players/lui-maxted/800491690/gbr/mt/S/overview/"}
     ]
   }
 ];
