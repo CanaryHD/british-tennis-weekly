@@ -8,7 +8,6 @@
 <meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://britishtennisplayers.netlify.app/">
-
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
 <style>
@@ -21,17 +20,14 @@
   --line:#e1e8f2;
   --pale:#edf3ff;
 }
-
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-
 body {
   margin:0;
   background:linear-gradient(180deg,#eaf1fc 0,#f6f8fc 360px,#f6f8fc 100%);
   color:var(--ink);
   font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-
 header {
   position:relative;
   overflow:hidden;
@@ -39,7 +35,6 @@ header {
   padding:34px 22px 48px;
   color:white;
 }
-
 header:before {
   content:"";
   position:absolute;
@@ -50,15 +45,12 @@ header:before {
   right:-95px;
   top:-190px;
 }
-
 .header-inner,main,footer,.banner-inner,.nav-inner,.publisher-content {
   max-width:1260px;
   margin-left:auto;
   margin-right:auto;
 }
-
 .header-inner {position:relative;z-index:1}
-
 .eyebrow {
   display:flex;
   align-items:center;
@@ -70,7 +62,6 @@ header:before {
   text-transform:uppercase;
   margin-bottom:12px;
 }
-
 .logo {
   display:grid;
   place-items:center;
@@ -81,14 +72,12 @@ header:before {
   color:#123d83;
   font-weight:950;
 }
-
 h1 {
   font-size:clamp(2.1rem,5vw,3.25rem);
   letter-spacing:-.055em;
   line-height:1.08;
   margin:0;
 }
-
 .header-tagline {
   margin:12px 0 0;
   color:#bcd3ff;
@@ -96,7 +85,6 @@ h1 {
   font-weight:850;
   letter-spacing:.17em;
 }
-
 header p {
   max-width:690px;
   color:#dce7fb;
@@ -104,14 +92,11 @@ header p {
   line-height:1.65;
   margin:11px 0 0;
 }
-
 .creator-banner,.donate-banner {
   padding:14px 18px;
   background:linear-gradient(110deg,#eaf1ff 0%,#f7f9ff 52%,#fff 100%);
 }
-
 .donate-banner {padding-top:0}
-
 .banner-inner {
   position:relative;
   overflow:hidden;
@@ -125,10 +110,7 @@ header p {
   color:white;
   box-shadow:0 8px 22px rgba(14,48,103,.15);
 }
-
 .banner-icon {
-  position:relative;
-  z-index:1;
   display:grid;
   place-items:center;
   flex:0 0 46px;
@@ -139,20 +121,10 @@ header p {
   font-size:1.35rem;
   font-weight:900;
 }
-
-.banner-copy {
-  position:relative;
-  z-index:1;
-  display:block;
-  min-width:0;
-}
-
+.banner-copy {display:block;min-width:0}
 .banner-copy strong {display:block;font-size:1rem}
 .banner-sub {display:block;color:#e0eaff;font-size:.81rem;margin-top:3px}
-
 .banner-action {
-  position:relative;
-  z-index:1;
   margin-left:auto;
   display:inline-flex;
   align-items:center;
@@ -170,29 +142,22 @@ header p {
   font-weight:900;
   white-space:nowrap;
 }
-
 .banner-action:hover {background:#edf3ff}
-
 nav {background:white;border-bottom:1px solid var(--line)}
-
 .nav-inner {
   padding:12px 18px;
   display:flex;
   flex-wrap:wrap;
   gap:10px 22px;
 }
-
 nav a,footer a {
   color:var(--blue);
   font-weight:750;
   text-decoration:none;
   font-size:.9rem;
 }
-
 nav a:hover,footer a:hover {text-decoration:underline}
-
 main {padding:26px 18px 42px}
-
 .intro {
   display:flex;
   justify-content:space-between;
@@ -206,17 +171,14 @@ main {padding:26px 18px 42px}
   box-shadow:0 10px 28px #12305b0f;
   margin-top:-8px;
 }
-
 h2 {
   font-size:1.55rem;
   letter-spacing:-.035em;
   margin:0;
   color:var(--navy);
 }
-
 .muted {color:var(--muted)}
 .subtext {margin:5px 0 0;font-size:.9rem;line-height:1.6}
-
 .about-button {
   border:1px solid #cbd9ed;
   background:white;
@@ -227,7 +189,6 @@ h2 {
   font-weight:800;
   cursor:pointer;
 }
-
 .about-dialog {
   width:min(560px,calc(100% - 28px));
   border:1px solid #dce5f2;
@@ -236,9 +197,7 @@ h2 {
   color:var(--ink);
   box-shadow:0 24px 80px #0416374d;
 }
-
 .about-dialog::backdrop {background:#05132b9e;backdrop-filter:blur(3px)}
-
 .dialog-head {
   background:linear-gradient(115deg,#071d49,#174ea6);
   color:white;
@@ -248,11 +207,9 @@ h2 {
   align-items:center;
   gap:12px;
 }
-
 .dialog-head h2 {font-size:1.2rem;color:white}
 .dialog-body {padding:20px 23px;line-height:1.7}
 .dialog-body ul {padding-left:21px}
-
 .dialog-footnote {
   font-size:.82rem;
   color:var(--muted);
@@ -260,7 +217,6 @@ h2 {
   border-radius:9px;
   padding:11px 13px;
 }
-
 .about-close {
   border:1px solid #ffffff66;
   background:#ffffff16;
@@ -270,17 +226,13 @@ h2 {
   font-weight:800;
   cursor:pointer;
 }
-
 .controls-row {display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 12px}
-
 button,input,select {font:inherit}
 button {cursor:pointer}
-
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
   outline:3px solid var(--red);
   outline-offset:2px;
 }
-
 .nav-btn,.week-btn {
   border:1px solid #dbe3ef;
   background:white;
@@ -291,21 +243,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
   font-size:.86rem;
   font-weight:800;
 }
-
 .nav-btn.active {
   background:var(--navy);
   border-color:var(--navy);
   color:white;
   box-shadow:inset 0 -3px 0 var(--red);
 }
-
 .week-btn[aria-pressed="true"] {
   background:var(--blue);
   border-color:var(--blue);
   color:white;
   box-shadow:inset 0 -3px 0 var(--red);
 }
-
 .filters {
   display:grid;
   grid-template-columns:minmax(220px,1.5fr) minmax(160px,.7fr) minmax(160px,.7fr);
@@ -316,9 +265,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
   border-radius:15px;
   margin:16px 0;
 }
-
 label {display:block;font-size:.72rem;font-weight:850;color:#53647c;margin-bottom:6px}
-
 input,select {
   width:100%;
   min-height:45px;
@@ -329,7 +276,6 @@ input,select {
   color:var(--ink);
   font-size:.9rem;
 }
-
 .table-wrap {
   background:white;
   border:1px solid var(--line);
@@ -337,7 +283,6 @@ input,select {
   overflow:hidden;
   box-shadow:0 12px 30px #12305b12;
 }
-
 .table-head {
   display:flex;
   justify-content:space-between;
@@ -347,13 +292,10 @@ input,select {
   padding:17px 19px;
   border-bottom:1px solid #e5ebf4;
 }
-
 .table-title {font-weight:900;font-size:1rem}
 .count {background:var(--pale);color:#28538f;padding:5px 9px;border-radius:999px;font-size:.8rem;font-weight:750}
 .table-scroll {overflow-x:auto}
-
 table {border-collapse:collapse;width:100%;min-width:820px;font-size:.85rem}
-
 thead th {
   text-align:left;
   background:#edf3ff;
@@ -364,15 +306,12 @@ thead th {
   padding:14px 13px;
   white-space:nowrap;
 }
-
 tbody td {padding:14px 13px;border-bottom:1px solid #eef2f7;vertical-align:top}
 tbody tr:nth-child(even) {background:#fbfcff}
 tbody tr:hover {background:#f0f5ff}
 tbody tr:last-child td {border-bottom:0}
-
 .player {color:#102d5c;font-weight:850;white-space:nowrap}
 .rank,.age {font-weight:900;font-variant-numeric:tabular-nums}
-
 .badge {
   display:inline-block;
   border-radius:999px;
@@ -381,15 +320,12 @@ tbody tr:last-child td {border-bottom:0}
   font-weight:850;
   white-space:nowrap;
 }
-
 .atp {background:#e6efff;color:#214f9c}
 .challenger {background:#eee9ff;color:#6042a2}
 .itf {background:#e7f7ef;color:#14734b}
 .event {font-weight:750;color:#1c477f;margin-top:6px}
 .empty {padding:28px;text-align:center;color:var(--muted)}
-
 .publisher-content {padding:0 18px;margin:24px auto 38px}
-
 .content-card,.card {
   background:white;
   border:1px solid var(--line);
@@ -398,19 +334,11 @@ tbody tr:last-child td {border-bottom:0}
   margin:18px 0;
   box-shadow:0 5px 18px #0e30670b;
 }
-
 .content-card h2,.card h2 {font-size:1.4rem;margin:0 0 12px}
-
-.content-card p,.card p,.content-card li,.card li {
-  color:#39475d;
-  line-height:1.75;
-}
-
+.content-card p,.card p,.content-card li,.card li {color:#39475d;line-height:1.75}
 .content-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .content-grid .content-card {margin:0}
-
 .content-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-
 .content-links a {
   display:inline-block;
   color:white;
@@ -420,36 +348,15 @@ tbody tr:last-child td {border-bottom:0}
   text-decoration:none;
   font-weight:750;
 }
-
 .page-section {display:none}
 .page-section.active {display:block}
-
 footer {
   text-align:center;
   color:var(--muted);
   font-size:.85rem;
   padding:22px 18px 34px;
 }
-
 footer a {margin:0 7px}
-
-@media(max-width:720px) {
-  header {padding:27px 16px 42px}
-  main {padding:20px 12px 30px}
-  .intro {padding:18px 16px}
-  .filters {grid-template-columns:1fr}
-  .content-grid {grid-template-columns:1fr}
-  .nav-inner {gap:10px 15px}
-}
-
-@media(max-width:650px) {
-  .creator-banner {padding:11px 10px}
-  .donate-banner {padding:0 10px 11px}
-  .banner-inner {flex-wrap:wrap;align-items:flex-start;gap:10px;padding:13px 12px}
-  .banner-icon {flex:0 0 39px;height:39px}
-  .banner-copy {flex:1 1 calc(100% - 50px)}
-  .banner-action {flex:0 0 100%;width:100%;min-width:0;min-height:44px;margin:0}
-}
 
 /* NEXT GEN WATCHLIST */
 .watchlist-intro {
@@ -459,10 +366,8 @@ footer a {margin:0 7px}
   padding:28px;
   margin-bottom:20px;
 }
-
 .watchlist-intro h2 {color:white;font-size:2rem}
 .watchlist-intro p {color:#dce7fb;max-width:700px}
-
 .watchlist-filter {
   border:1px solid #dbe3ef;
   background:white;
@@ -471,19 +376,16 @@ footer a {margin:0 7px}
   font-weight:800;
   color:#29476f;
 }
-
 .watchlist-filter.active {
   background:var(--navy);
   color:white;
   border-color:var(--navy);
 }
-
 .watchlist-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
 }
-
 .watchlist-card {
   background:white;
   border:1px solid var(--line);
@@ -491,25 +393,13 @@ footer a {margin:0 7px}
   padding:20px;
   box-shadow:0 5px 18px #0e30670b;
 }
-
 .watchlist-card h3 {
   color:var(--navy);
   margin:12px 0 0;
   font-size:1.1rem;
 }
-
-.watchlist-meta {
-  color:var(--muted);
-  font-size:.82rem;
-  margin:6px 0 12px;
-}
-
-.watchlist-card p {
-  color:#39475d;
-  font-size:.88rem;
-  line-height:1.65;
-}
-
+.watchlist-meta {color:var(--muted);font-size:.82rem;margin:6px 0 12px}
+.watchlist-card p {color:#39475d;font-size:.88rem;line-height:1.65}
 .watchlist-tag {
   display:inline-block;
   background:#e6efff;
@@ -519,7 +409,6 @@ footer a {margin:0 7px}
   font-size:.7rem;
   font-weight:850;
 }
-
 .watchlist-links {
   display:flex;
   flex-wrap:wrap;
@@ -528,22 +417,14 @@ footer a {margin:0 7px}
   padding-top:12px;
   border-top:1px solid #edf1f7;
 }
-
 .watchlist-links a {
   color:#174ea6;
   font-size:.78rem;
   font-weight:800;
   text-decoration:none;
 }
-
 .watchlist-links a:hover {text-decoration:underline}
-
-.watchlist-empty {
-  padding:30px;
-  text-align:center;
-  color:var(--muted);
-}
-
+.watchlist-empty {padding:30px;text-align:center;color:var(--muted)}
 .watchlist-note {
   background:#f0f5ff;
   border:1px solid #dce7f7;
@@ -554,11 +435,25 @@ footer a {margin:0 7px}
   line-height:1.6;
   margin-top:18px;
 }
-
 @media(max-width:850px) {
   .watchlist-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
+@media(max-width:720px) {
+  header {padding:27px 16px 42px}
+  main {padding:20px 12px 30px}
+  .intro {padding:18px 16px}
+  .filters {grid-template-columns:1fr}
+  .content-grid {grid-template-columns:1fr}
+  .nav-inner {gap:10px 15px}
+}
+@media(max-width:650px) {
+  .creator-banner {padding:11px 10px}
+  .donate-banner {padding:0 10px 11px}
+  .banner-inner {flex-wrap:wrap;align-items:flex-start;gap:10px;padding:13px 12px}
+  .banner-icon {flex:0 0 39px;height:39px}
+  .banner-copy {flex:1 1 calc(100% - 50px)}
+  .banner-action {flex:0 0 100%;width:100%;min-width:0;min-height:44px;margin:0}
+}
 @media(max-width:550px) {
   .watchlist-grid {grid-template-columns:1fr}
 }
@@ -796,7 +691,7 @@ footer a {margin:0 7px}
   </article>
   <article class="card">
     <h2>Tournament schedule</h2>
-    <p>The schedule groups tournament information into this week, next week and the following week. Qualifying events are shown where included in the dataset. Entries may change, and an entry is not proof that a player will appear in the main draw or play a match.</p>
+    <p>The schedule groups tournament information into this week, next week and the following week. Qualifying entries are shown where included in the dataset. Entries may change, and an entry is not proof that a player will appear in the main draw or play a match.</p>
   </article>
   <article class="card">
     <h2>Limitations</h2>
@@ -898,41 +793,40 @@ footer a {margin:0 7px}
 /* PLAYER DATA */
 
 const players = {
-men: [
-  {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-  {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
-  {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-  {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-  {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-  {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-  {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-  {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-  {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
-  {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-  {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-  {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-  {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
-],
-
-women: [
-  {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
-  {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
-  {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
-  {name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
-  {name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
-  {name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
-  {name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
-  {name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
-  {name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
-  {name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
-  {name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
-]
+  men: [
+    {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+    {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
+    {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+    {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+    {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+    {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+    {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+    {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+    {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
+    {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+    {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+    {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+    {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
+  ],
+  women: [
+    {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
+    {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
+    {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
+    {name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
+    {name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
+    {name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
+    {name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
+    {name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
+    {name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
+    {name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
+    {name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
+  ]
 };
 
 const state = {gender:"men",view:"threeweek",week:"this"};
@@ -1019,10 +913,8 @@ function render() {
       if (!event || event === "—") {
         return '<span class="muted">—</span>';
       }
-
       const level = tourLevel(event);
       const cls = badgeClass(level);
-
       return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
         '<div class="event">'+safe(event)+'</div>';
     };
@@ -1077,8 +969,6 @@ function render() {
   });
 }
 
-/* Tracker controls */
-
 document.querySelectorAll("[data-gender]").forEach(b =>
   b.addEventListener("click",() => {
     state.gender = b.dataset.gender;
@@ -1105,7 +995,7 @@ document.querySelectorAll("[data-view]").forEach(b =>
   el(id).addEventListener(id === "search" ? "input" : "change",render)
 );
 
-/* About dialog */
+/* ABOUT DIALOG */
 
 const dialog = el("aboutDialog");
 el("aboutOpen").addEventListener("click",() => dialog.showModal());
@@ -1218,47 +1108,78 @@ const watchlist = [
       {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
     ]
   },
-  {
-    name:"Henry Searle",
-    age:20,
-    gender:"men",
-    category:"Rising star",
-    description:"A young British professional developing his game on the Challenger circuit."
-  },
-  {
-    name:"Jack Pinnington Jones",
-    age:23,
-    gender:"men",
-    category:"Breakthrough prospect",
-    description:"A British player to follow as he looks to establish himself at higher professional levels."
-  },
-  {
-    name:"Lui Maxted",
-    age:23,
-    gender:"men",
-    category:"Player to watch",
-    description:"A young British professional competing for opportunities on the Challenger Tour."
-  },
+
+  /* EXPANDED PLAYER PROFILES */
+
   {
     name:"Mika Stojsavljevic",
+    age:18,
+    gender:"women",
+    category:"Rising star",
+    description:"One of Britain's most exciting young players. Mika made history in 2024 by becoming the first British girl in 15 years to win the US Open junior singles title, aged just 15. She reached No.5 in the ITF junior rankings before turning professional in 2025. Her senior progress has been impressive: she won the W35 Birmingham title in 2025, made her Wimbledon main-draw debut and recorded her first WTA Tour-level victory at the 2026 Hong Kong Open, beating former Grand Slam champion Sofia Kenin. She also made her Billie Jean King Cup debut in 2026, defeating Australia's Talia Gibson.",
+    links:[
+      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/mika-stojsavljevic/"},
+      {label:"WTA profile",url:"https://www.wtatennis.com/players/333132/mika-stojsavljevic"}
+    ]
+  },
+  {
+    name:"Hannah Klugman",
     age:17,
     gender:"women",
     category:"Rising star",
-    description:"A young British player whose transition into senior professional tennis is worth following."
+    description:"A former junior world No.1 who has already achieved some remarkable things in senior tennis. Hannah won the prestigious 18U Orange Bowl in 2023 aged just 14. In 2025, she reached the French Open junior singles final, the US Open junior semi-finals and the Wimbledon junior quarter-finals. She became junior world No.1 in January 2026. Her transition to professional tennis has been particularly impressive: she won the W50 Leiria title and then captured the W100 Wrexham title in October 2026, becoming the youngest British player on record to win a women's singles title at W100 level or above. She also recorded her first WTA Tour main-draw victory in 2026.",
+    links:[
+      {label:"WTA profile",url:"https://www.wtatennis.com/players/333440/hannah-klugman"},
+      {label:"ITF profile",url:"https://www.world.tennis/en/players/hannah-klugman/800631038/gbr/jt/s/titles/"},
+      {label:"W100 Wrexham victory",url:"https://www.world.tennis/en/news-and-media/articles/im-a-different-player-klugman-wins-biggest-career-title-in-wrexham/"}
+    ]
   },
   {
     name:"Alicia Dudeney",
     age:23,
     gender:"women",
     category:"Breakthrough prospect",
-    description:"A British professional to follow as she develops on the international circuit."
+    description:"A Hove-born British player who enjoyed a remarkable breakthrough in 2026. Alicia played college tennis at the University of Florida between 2021 and 2025, reaching the NCAA doubles championship final four and earning All-SEC First Team honours. After turning professional, she won her first ITF singles title in 2025. Her 2026 season was a major step forward: she won six World Tennis Tour singles titles, including the W50 Nottingham title, and went unbeaten in all five finals she contested at the halfway point of the season. She made her WTA Tour main-draw debut at Nottingham and also played at Eastbourne and Wimbledon. She broke into the WTA top 200 in November 2026.",
+    links:[
+      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/alicia-dudeney/"},
+      {label:"WTA profile",url:"https://www.wtatennis.com/players/332152/name"},
+      {label:"2026 breakthrough season",url:"https://www.lta.org.uk/news/breakthrough-star-alicia-dudeney-leading-the-world-tennis-tour-in-2026/"}
+    ]
   },
   {
-    name:"Hannah Klugman",
-    age:null,
-    gender:"women",
+    name:"Henry Searle",
+    age:20,
+    gender:"men",
     category:"Rising star",
-    description:"A British junior prospect to keep an eye on as she progresses towards senior tennis."
+    description:"A powerful left-handed player from Wolverhampton who made British tennis history in 2023 by becoming the first British boys' singles champion at Wimbledon for 61 years. He defeated Yaroslav Demin in the final. Henry turned professional in 2024 and is coached by former British No.1 Dan Evans. His 2026 season was a huge breakthrough: he won ATP Challenger titles in Dublin and Nottingham, alongside several ITF titles, including an M25 Heraklion victory. He has demonstrated particular strength on grass, with his serve and forehand among his key weapons. He is now establishing himself as a serious contender on the Challenger Tour.",
+    links:[
+      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/henry-searle/"},
+      {label:"Dublin Challenger title",url:"https://www.lta.org.uk/news/2026/june/henry-searle-lifts-first-atp-challenger-title-in-dublin/"}
+    ]
+  },
+  {
+    name:"Jack Pinnington Jones",
+    age:23,
+    gender:"men",
+    category:"Breakthrough prospect",
+    description:"A former Texas Christian University star who made the decision to turn professional in 2025 after earning two singles All-American honours. Jack had an outstanding start to his professional career, winning the Nottingham Challenger and Winston-Salem Challenger in 2025. He also reached the final at the Ilkley Challenger and made his Grand Slam main-draw debut at Wimbledon, where he defeated Tomas Martin Etcheverry in the first round. In 2026, he reached the quarter-finals of the Dallas Open after defeating world No.20 Flavio Cobolli, the biggest win of his career by ranking. He reached a career-high ATP ranking of No.132 in May 2026 and is now looking to establish himself inside the world's top 100.",
+    links:[
+      {label:"LTA player profile",url:"https://www.lta.org.uk/fan-zone/british-tennis-players/jack-pinnington-jones/"},
+      {label:"ATP player profile",url:"https://www.atptour.com/en/players/-/p0ht/bio"},
+      {label:"ATP feature: his rise",url:"https://www.atptour.com/en/news/pinnington-jones-dallas-2026-feature"}
+    ]
+  },
+  {
+    name:"Lui Maxted",
+    age:23,
+    gender:"men",
+    category:"Breakthrough prospect",
+    description:"A former Texas Christian University player who has made a major breakthrough on the professional circuit. Lui's progress has been particularly impressive over the last two seasons, moving from an ATP ranking outside the top 1,000 to the top 300. His biggest breakthrough came in December 2026, when he won his first ATP Challenger singles title in Trnava, Slovakia. Remarkably, he followed it up by winning the next week's Challenger event in the same city, securing back-to-back titles and extending his winning run to 10 matches. The two victories helped him reach a career-high ATP ranking of No.260. He is one of the most interesting British players to watch heading into 2027.",
+    links:[
+      {label:"ITF player profile",url:"https://www.world.tennis/en/players/lui-maxted/800491690/gbr/mt/S/overview/"},
+      {label:"First Challenger title",url:"https://www.lta.org.uk/news/lui-maxted-wins-first-atp-challenger-title-in-trnava"},
+      {label:"Second Challenger title",url:"https://www.lta.org.uk/news/lui-maxted-seals-back-to-back-atp-challenger-titles-in-slovakia"}
+    ]
   }
 ];
 
@@ -1357,7 +1278,6 @@ showPage(initialPage);
 
 render();
 renderWatchlist();
-
 </script>
 
 </body>
