@@ -454,32 +454,114 @@ footer a {margin:0 7px}
 /* NEXT GEN WATCHLIST */
 .watchlist-intro {
   background:linear-gradient(115deg,#071d49,#174ea6);
-  color:white;border-radius:18px;padding:28px;margin-bottom:20px;
+  color:white;
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:20px;
 }
+
 .watchlist-intro h2 {color:white;font-size:2rem}
 .watchlist-intro p {color:#dce7fb;max-width:700px}
-.watchlist-filters {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.watchlist-filter {
-  border:1px solid #dbe3ef;background:white;padding:10px 17px;
-  border-radius:999px;font-weight:800;color:#29476f;
-}
-.watchlist-filter.active {background:var(--navy);color:white;border-color:var(--navy)}
-.watchlist-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.watchlist-card {
-  background:white;border:1px solid var(--line);border-radius:16px;
-  padding:20px;box-shadow:0 5px 18px #0e30670b;
-}
-.watchlist-card h3 {color:var(--navy);margin:12px 0 0;font-size:1.1rem}
-.watchlist-meta {color:var(--muted);font-size:.82rem;margin:6px 0 12px}
-.watchlist-card p {color:#39475d;font-size:.88rem;line-height:1.65}
-.watchlist-tag {
-  display:inline-block;background:#e6efff;color:#214f9c;padding:5px 9px;
-  border-radius:999px;font-size:.7rem;font-weight:850;
-}
-.watchlist-empty {padding:30px;text-align:center;color:var(--muted)}
-@media(max-width:850px){.watchlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){.watchlist-grid{grid-template-columns:1fr}}
 
+.watchlist-filter {
+  border:1px solid #dbe3ef;
+  background:white;
+  padding:10px 17px;
+  border-radius:999px;
+  font-weight:800;
+  color:#29476f;
+}
+
+.watchlist-filter.active {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.watchlist-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.watchlist-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 5px 18px #0e30670b;
+}
+
+.watchlist-card h3 {
+  color:var(--navy);
+  margin:12px 0 0;
+  font-size:1.1rem;
+}
+
+.watchlist-meta {
+  color:var(--muted);
+  font-size:.82rem;
+  margin:6px 0 12px;
+}
+
+.watchlist-card p {
+  color:#39475d;
+  font-size:.88rem;
+  line-height:1.65;
+}
+
+.watchlist-tag {
+  display:inline-block;
+  background:#e6efff;
+  color:#214f9c;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:850;
+}
+
+.watchlist-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid #edf1f7;
+}
+
+.watchlist-links a {
+  color:#174ea6;
+  font-size:.78rem;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.watchlist-links a:hover {text-decoration:underline}
+
+.watchlist-empty {
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.watchlist-note {
+  background:#f0f5ff;
+  border:1px solid #dce7f7;
+  border-radius:12px;
+  padding:14px 16px;
+  color:#40536f;
+  font-size:.83rem;
+  line-height:1.6;
+  margin-top:18px;
+}
+
+@media(max-width:850px) {
+  .watchlist-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:550px) {
+  .watchlist-grid {grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -631,7 +713,7 @@ footer a {margin:0 7px}
 <main>
   <div class="watchlist-intro">
     <h2>Next Gen Watchlist</h2>
-    <p>Discover the next generation of British tennis talent. Explore emerging players, young professionals and prospects worth following as they develop their careers.</p>
+    <p>Discover the next generation of British tennis talent. Follow emerging players, junior champions and young professionals making their way through the game.</p>
   </div>
 
   <div class="controls-row">
@@ -663,11 +745,9 @@ footer a {margin:0 7px}
   <div class="watchlist-grid" id="watchGrid"></div>
   <div class="watchlist-empty" id="watchEmpty" hidden>No players match your search.</div>
 
-  <article class="content-card" style="margin-top:25px">
-    <h2>What is the Next Gen Watchlist?</h2>
-    <p>This section highlights British players at interesting stages of their tennis development. It is designed to help fans discover players beyond the established names in British tennis.</p>
-    <p>Inclusion is editorial and does not represent an official ranking, prediction or assessment by the LTA.</p>
-  </article>
+  <div class="watchlist-note">
+    The watchlist is an editorial selection of British players to follow, not an official ranking or prediction. Junior and professional rankings change frequently; any ranking figures shown are dated snapshots.
+  </div>
 </main>
 </section>
 
@@ -815,11 +895,7 @@ footer a {margin:0 7px}
 </footer>
 
 <script>
-/* PLAYER DATA
-   Men's entries: only players with an ATP Tour or Challenger 50+ entry.
-   Rankings and ages are from the supplied source table.
-   Women's entries are retained from the previous version.
-*/
+/* PLAYER DATA */
 
 const players = {
 men: [
@@ -872,8 +948,6 @@ function eventKey() {
   return state.week === "this" ? "thisEvent" :
     state.week === "next" ? "nextEvent" : "laterEvent";
 }
-
-/* ATP events are blue; every other men's entry is purple Challenger */
 
 function tourLevel(event) {
   if (!event || event === "—") return "—";
@@ -1042,37 +1116,147 @@ dialog.addEventListener("click",e => {
 });
 
 
-/* NEXT GEN WATCHLIST
-   Starter entries only. Check ages, rankings and descriptions before publishing.
-*/
+/* NEXT GEN WATCHLIST */
+
 const watchlist = [
   {
-    name:"Henry Searle", age:20, gender:"men",
+    name:"Daniella Britton",
+    age:15,
+    gender:"women",
+    category:"Rising star",
+    description:"One of Britain's leading young prospects. Britton won both the 16U and 18U girls' singles titles at the 2026 Lexus Junior National Championships. She has also represented Great Britain in junior team competition.",
+    links:[
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"},
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+    ]
+  },
+  {
+    name:"Oliver Bonding",
+    age:19,
+    gender:"men",
+    category:"Breakthrough prospect",
+    description:"A promising British player who has progressed onto the professional circuit. Bonding reached an ATP singles ranking of 539 in December 2026 and was named Big 12 Freshman of the Year during his time at TCU.",
+    links:[
+      {label:"ATP profile",url:"https://www.atptour.com/en/players/"},
+      {label:"TCU Tennis",url:"https://gofrogs.com/sports/mens-tennis"}
+    ]
+  },
+  {
+    name:"Mark Ceban",
+    age:17,
+    gender:"men",
+    category:"Rising star",
+    description:"A highly regarded British junior. Ceban won the 2026 18U Lexus Junior National Championships and previously won the prestigious Les Petits As tournament, one of the best-known events in international junior tennis.",
+    links:[
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+    ]
+  },
+  {
+    name:"Rhys Lawlor",
+    age:17,
+    gender:"men",
+    category:"Breakthrough prospect",
+    description:"A British junior with experience on the international junior and professional circuits. Lawlor reached the third round of the 2026 Wimbledon boys' singles, won an M25 doubles title and has committed to TCU for the 2027–28 season.",
+    links:[
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
+      {label:"TCU Tennis",url:"https://gofrogs.com/sports/mens-tennis"}
+    ]
+  },
+  {
+    name:"Megan Knight",
+    age:15,
+    gender:"women",
+    category:"Rising star",
+    description:"A multiple-time British junior national champion. Knight won the 16U Lexus Junior National singles title in 2025, adding to earlier 12U and 14U national titles. She also won the 2026 18U girls' doubles title with Hollie Smart.",
+    links:[
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"},
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+    ]
+  },
+  {
+    name:"Isabella Rebel",
+    age:14,
+    gender:"women",
+    category:"Player to watch",
+    description:"A young British player competing on the international junior circuit. Her 2026 ITF junior results included 22 wins from 29 matches, giving her a strong base of competitive experience at a young age.",
+    links:[
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+    ]
+  },
+  {
+    name:"Liv Zingg",
+    age:15,
+    gender:"women",
+    category:"Rising star",
+    description:"A British junior who has made an impression in European junior tennis. Zingg won two J30 Nairobi singles titles and reached No.2 in the Tennis Europe U14 rankings.",
+    links:[
+      {label:"Tennis Europe",url:"https://www.tenniseurope.org/"},
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"}
+    ]
+  },
+  {
+    name:"Edie Griffiths",
+    age:17,
+    gender:"women",
+    category:"Player to watch",
+    description:"A British junior competing on the international circuit. Griffiths partnered Daniella Britton in the 2025 16U Lexus Junior National girls' doubles final and was listed among Britain's junior Wimbledon competitors in 2026.",
+    links:[
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+    ]
+  },
+  {
+    name:"Hollie Smart",
+    age:17,
+    gender:"women",
+    category:"Breakthrough prospect",
+    description:"A national junior champion with international experience. Smart won the 2024 16U Lexus Junior National singles and doubles titles, reached the 2026 J200 Las Vegas final and won the 2026 18U Junior Nationals girls' doubles title with Megan Knight.",
+    links:[
+      {label:"ITF profile",url:"https://www.itftennis.com/en/players/"},
+      {label:"LTA profile",url:"https://www.lta.org.uk/players/"}
+    ]
+  },
+  {
+    name:"Henry Searle",
+    age:20,
+    gender:"men",
     category:"Rising star",
     description:"A young British professional developing his game on the Challenger circuit."
   },
   {
-    name:"Jack Pinnington Jones", age:23, gender:"men",
+    name:"Jack Pinnington Jones",
+    age:23,
+    gender:"men",
     category:"Breakthrough prospect",
     description:"A British player to follow as he looks to establish himself at higher professional levels."
   },
   {
-    name:"Lui Maxted", age:23, gender:"men",
+    name:"Lui Maxted",
+    age:23,
+    gender:"men",
     category:"Player to watch",
     description:"A young British professional competing for opportunities on the Challenger Tour."
   },
   {
-    name:"Mika Stojsavljevic", age:17, gender:"women",
+    name:"Mika Stojsavljevic",
+    age:17,
+    gender:"women",
     category:"Rising star",
     description:"A young British player whose transition into senior professional tennis is worth following."
   },
   {
-    name:"Alicia Dudeney", age:23, gender:"women",
+    name:"Alicia Dudeney",
+    age:23,
+    gender:"women",
     category:"Breakthrough prospect",
     description:"A British professional to follow as she develops on the international circuit."
   },
   {
-    name:"Hannah Klugman", age:null, gender:"women",
+    name:"Hannah Klugman",
+    age:null,
+    gender:"women",
     category:"Rising star",
     description:"A British junior prospect to keep an eye on as she progresses towards senior tennis."
   }
@@ -1093,6 +1277,7 @@ function renderWatchlist() {
 
   el("watchTitle").textContent =
     (watchGender === "men" ? "Men's" : "Women's") + " Next Gen Watchlist";
+
   el("watchCount").textContent =
     list.length + (list.length === 1 ? " player" : " players");
 
@@ -1105,6 +1290,13 @@ function renderWatchlist() {
         · British tennis
       </div>
       <p>${safe(player.description)}</p>
+      ${player.links ? `
+        <div class="watchlist-links">
+          ${player.links.map(link => `
+            <a href="${safe(link.url)}" target="_blank" rel="noopener noreferrer">${safe(link.label)} ↗</a>
+          `).join("")}
+        </div>
+      ` : ""}
     </article>
   `).join("");
 
@@ -1112,24 +1304,23 @@ function renderWatchlist() {
 
   document.querySelectorAll("[data-watch-gender]").forEach(button => {
     const active = button.dataset.watchGender === watchGender;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
   });
 }
 
 document.querySelectorAll("[data-watch-gender]").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     watchGender = button.dataset.watchGender;
     renderWatchlist();
   });
 });
 
-el("watchSearch").addEventListener("input", renderWatchlist);
-el("watchCategory").addEventListener("change", renderWatchlist);
-renderWatchlist();
+el("watchSearch").addEventListener("input",renderWatchlist);
+el("watchCategory").addEventListener("change",renderWatchlist);
 
 
-/* Page navigation */
+/* PAGE NAVIGATION */
 
 function showPage(page) {
   const target = document.getElementById(page);
@@ -1165,6 +1356,8 @@ const initialPage = window.location.hash.substring(1) || "home";
 showPage(initialPage);
 
 render();
+renderWatchlist();
+
 </script>
 
 </body>
