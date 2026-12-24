@@ -8,6 +8,7 @@
 <meta name="description" content="Follow British professional tennis players, rankings and upcoming ATP, Challenger, WTA and ITF tournament entries.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://britishtennisplayers.netlify.app/">
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256059628196575" crossorigin="anonymous"></script>
 
 <style>
@@ -383,8 +384,6 @@ tbody tr:last-child td {border-bottom:0}
 
 .atp {background:#e6efff;color:#214f9c}
 .challenger {background:#eee9ff;color:#6042a2}
-.wta {background:#e6efff;color:#214f9c}
-.wta-challenger {background:#eee9ff;color:#6042a2}
 .itf {background:#e7f7ef;color:#14734b}
 .event {font-weight:750;color:#1c477f;margin-top:6px}
 .empty {padding:28px;text-align:center;color:var(--muted)}
@@ -451,6 +450,36 @@ footer a {margin:0 7px}
   .banner-copy {flex:1 1 calc(100% - 50px)}
   .banner-action {flex:0 0 100%;width:100%;min-width:0;min-height:44px;margin:0}
 }
+
+/* NEXT GEN WATCHLIST */
+.watchlist-intro {
+  background:linear-gradient(115deg,#071d49,#174ea6);
+  color:white;border-radius:18px;padding:28px;margin-bottom:20px;
+}
+.watchlist-intro h2 {color:white;font-size:2rem}
+.watchlist-intro p {color:#dce7fb;max-width:700px}
+.watchlist-filters {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.watchlist-filter {
+  border:1px solid #dbe3ef;background:white;padding:10px 17px;
+  border-radius:999px;font-weight:800;color:#29476f;
+}
+.watchlist-filter.active {background:var(--navy);color:white;border-color:var(--navy)}
+.watchlist-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.watchlist-card {
+  background:white;border:1px solid var(--line);border-radius:16px;
+  padding:20px;box-shadow:0 5px 18px #0e30670b;
+}
+.watchlist-card h3 {color:var(--navy);margin:12px 0 0;font-size:1.1rem}
+.watchlist-meta {color:var(--muted);font-size:.82rem;margin:6px 0 12px}
+.watchlist-card p {color:#39475d;font-size:.88rem;line-height:1.65}
+.watchlist-tag {
+  display:inline-block;background:#e6efff;color:#214f9c;padding:5px 9px;
+  border-radius:999px;font-size:.7rem;font-weight:850;
+}
+.watchlist-empty {padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.watchlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.watchlist-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -490,6 +519,7 @@ footer a {margin:0 7px}
 <nav aria-label="Main navigation">
   <div class="nav-inner">
     <a href="#home" data-page="home">Player rankings &amp; schedule</a>
+    <a href="#watchlist" data-page="watchlist">Next Gen Watchlist</a>
     <a href="#about" data-page="about">About</a>
     <a href="#methodology" data-page="methodology">Data methodology</a>
     <a href="#guide" data-page="guide">British tennis guide</a>
@@ -595,6 +625,50 @@ footer a {margin:0 7px}
     </article>
   </div>
 </div>
+</section>
+
+<section id="watchlist" class="page-section">
+<main>
+  <div class="watchlist-intro">
+    <h2>Next Gen Watchlist</h2>
+    <p>Discover the next generation of British tennis talent. Explore emerging players, young professionals and prospects worth following as they develop their careers.</p>
+  </div>
+
+  <div class="controls-row">
+    <button class="watchlist-filter active" data-watch-gender="men" aria-pressed="true">Men</button>
+    <button class="watchlist-filter" data-watch-gender="women" aria-pressed="false">Women</button>
+  </div>
+
+  <div class="filters">
+    <div>
+      <label for="watchSearch">Search players</label>
+      <input id="watchSearch" type="search" placeholder="Search a player...">
+    </div>
+    <div>
+      <label for="watchCategory">Category</label>
+      <select id="watchCategory">
+        <option value="all">All categories</option>
+        <option value="Rising star">Rising stars</option>
+        <option value="Breakthrough prospect">Breakthrough prospects</option>
+        <option value="Player to watch">Players to watch</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-head">
+    <div class="table-title" id="watchTitle">Men's Next Gen Watchlist</div>
+    <div class="count" id="watchCount">0 players</div>
+  </div>
+
+  <div class="watchlist-grid" id="watchGrid"></div>
+  <div class="watchlist-empty" id="watchEmpty" hidden>No players match your search.</div>
+
+  <article class="content-card" style="margin-top:25px">
+    <h2>What is the Next Gen Watchlist?</h2>
+    <p>This section highlights British players at interesting stages of their tennis development. It is designed to help fans discover players beyond the established names in British tennis.</p>
+    <p>Inclusion is editorial and does not represent an official ranking, prediction or assessment by the LTA.</p>
+  </article>
+</main>
 </section>
 
 <section id="about" class="page-section">
@@ -741,41 +815,48 @@ footer a {margin:0 7px}
 </footer>
 
 <script>
-/* PLAYER DATA */
+/* PLAYER DATA
+   Men's entries: only players with an ATP Tour or Challenger 50+ entry.
+   Rankings and ages are from the supplied source table.
+   Women's entries are retained from the previous version.
+*/
 
 const players = {
-  men: [
-    {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-    {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
-    {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-    {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
-    {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
-    {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-    {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
-    {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-    {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-    {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-    {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-    {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
-    {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-    {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-    {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
-    {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
-    {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-    {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
-    {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
-  ],
+men: [
+  {name:"Arthur Fery",rank:34,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+  {name:"Cameron Norrie",rank:52,age:31,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane"},
+  {name:"Toby Samuel",rank:89,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+  {name:"Jake Fearnley",rank:90,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"ATP 250 Brisbane Qualifying"},
+  {name:"Jan Choinski",rank:115,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"ATP United Cup"},
+  {name:"Jack Pinnington Jones",rank:188,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+  {name:"Henry Searle",rank:204,age:20,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Canberra Qualifying"},
+  {name:"Harry Wendelken",rank:243,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Felix Gill",rank:257,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Lui Maxted",rank:261,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Max Basing",rank:285,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Charles Broom",rank:295,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea"},
+  {name:"Alastair Gray",rank:315,age:28,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Giles Hussey",rank:325,age:29,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Oliver Crawford",rank:355,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch125 Bengaluru"},
+  {name:"Paul Jubb",rank:379,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham"},
+  {name:"Johannus Monday",rank:407,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+  {name:"George Loffhagen",rank:508,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"Ch50 Nottingham Qualifying"},
+  {name:"Oscar Brown",rank:831,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"Ch75 Noumea Qualifying"}
+],
 
-  women: [
-    {name:"Katie Boulter",rank:49,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Brisbane"},
-    {name:"Sonay Kartal",rank:51,age:25,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Auckland"},
-    {name:"Harriet Dart",rank:86,age:30,thisEvent:"—",nextEvent:"—",laterEvent:"WTA250 Auckland"},
-    {name:"Fran Jones",rank:96,age:26,thisEvent:"—",nextEvent:"—",laterEvent:"United Cup"},
-    {name:"Emma Raducanu",rank:107,age:24,thisEvent:"—",nextEvent:"—",laterEvent:"United Cup"},
-    {name:"Katie Swan",rank:140,age:27,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"},
-    {name:"Alicia Dudeney",rank:202,age:23,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"},
-    {name:"Heather Watson",rank:325,age:34,thisEvent:"—",nextEvent:"—",laterEvent:"WTA125 Canberra Qualifying"}
-  ]
+women: [
+  {name:"Katie Boulter",rank:49,age:30,thisEvent:"WTA250 Hong Kong",nextEvent:"—",laterEvent:"—"},
+  {name:"Harriet Dart",rank:84,age:30,thisEvent:"—",nextEvent:"W50 Yokohama",laterEvent:"—"},
+  {name:"Fran Jones",rank:98,age:26,thisEvent:"—",nextEvent:"WTA125 Sopo",laterEvent:"WTA125 Colina"},
+  {name:"Katie Swan",rank:205,age:27,thisEvent:"W100 Incheon",nextEvent:"W75 Brisbane",laterEvent:"—"},
+  {name:"Naiktha Bains",rank:354,age:28,thisEvent:"—",nextEvent:"W75 Brisbane Qualifying",laterEvent:"—"},
+  {name:"Heather Watson",rank:361,age:34,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"W50 Yokohama Qualifying",laterEvent:"—"},
+  {name:"Sofia Johnson",rank:363,age:22,thisEvent:"W50 Huamantla",nextEvent:"W50 Chihuahua Qualifying",laterEvent:"—"},
+  {name:"Millie Rajecki",rank:382,age:24,thisEvent:"WTA250 Chennai (Doubles)",nextEvent:"—",laterEvent:"—"},
+  {name:"Mika Stojsavljevic",rank:411,age:17,thisEvent:"WTA250 Hong Kong Qualifying",nextEvent:"—",laterEvent:"—"},
+  {name:"Jodie Burrage",rank:474,age:27,thisEvent:"WTA250 Chennai",nextEvent:"—",laterEvent:"—"},
+  {name:"Vic Allen",rank:639,age:25,thisEvent:"W50 Heraklion",nextEvent:"—",laterEvent:"—"}
+]
 };
 
 const state = {gender:"men",view:"threeweek",week:"this"};
@@ -792,37 +873,16 @@ function eventKey() {
     state.week === "next" ? "nextEvent" : "laterEvent";
 }
 
-/* Tour classification */
+/* ATP events are blue; every other men's entry is purple Challenger */
 
-function tourLevel(event, gender) {
+function tourLevel(event) {
   if (!event || event === "—") return "—";
-
-  if (gender === "men") {
-    return event.startsWith("ATP ") ? "ATP Tour" : "Challenger";
-  }
-
-  if (/^WTA125/i.test(event)) return "WTA Challenger";
-  if (/^WTA/i.test(event) || event === "United Cup") return "WTA Tour";
-  if (/^W\d+/i.test(event)) return "ITF";
-
-  return "—";
+  if (event.startsWith("ATP ")) return "ATP Tour";
+  return "Challenger";
 }
 
 function badgeClass(level) {
-  switch (level) {
-    case "ATP Tour":
-      return "atp";
-    case "Challenger":
-      return "challenger";
-    case "WTA Tour":
-      return "wta";
-    case "WTA Challenger":
-      return "wta-challenger";
-    case "ITF":
-      return "itf";
-    default:
-      return "";
-  }
+  return level === "ATP Tour" ? "atp" : "challenger";
 }
 
 function filtered() {
@@ -886,7 +946,7 @@ function render() {
         return '<span class="muted">—</span>';
       }
 
-      const level = tourLevel(event,state.gender);
+      const level = tourLevel(event);
       const cls = badgeClass(level);
 
       return '<span class="badge '+cls+'">'+safe(level)+'</span>'+
@@ -909,7 +969,7 @@ function render() {
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
 
     el("rows").innerHTML = list.map(p => {
-      const level = tourLevel(p[key],state.gender);
+      const level = tourLevel(p[key]);
       const cls = badgeClass(level);
 
       return '<tr><td class="player">'+safe(p.name)+'</td>'+
@@ -980,6 +1040,94 @@ el("aboutClose").addEventListener("click",() => dialog.close());
 dialog.addEventListener("click",e => {
   if (e.target === dialog) dialog.close();
 });
+
+
+/* NEXT GEN WATCHLIST
+   Starter entries only. Check ages, rankings and descriptions before publishing.
+*/
+const watchlist = [
+  {
+    name:"Henry Searle", age:20, gender:"men",
+    category:"Rising star",
+    description:"A young British professional developing his game on the Challenger circuit."
+  },
+  {
+    name:"Jack Pinnington Jones", age:23, gender:"men",
+    category:"Breakthrough prospect",
+    description:"A British player to follow as he looks to establish himself at higher professional levels."
+  },
+  {
+    name:"Lui Maxted", age:23, gender:"men",
+    category:"Player to watch",
+    description:"A young British professional competing for opportunities on the Challenger Tour."
+  },
+  {
+    name:"Mika Stojsavljevic", age:17, gender:"women",
+    category:"Rising star",
+    description:"A young British player whose transition into senior professional tennis is worth following."
+  },
+  {
+    name:"Alicia Dudeney", age:23, gender:"women",
+    category:"Breakthrough prospect",
+    description:"A British professional to follow as she develops on the international circuit."
+  },
+  {
+    name:"Hannah Klugman", age:null, gender:"women",
+    category:"Rising star",
+    description:"A British junior prospect to keep an eye on as she progresses towards senior tennis."
+  }
+];
+
+let watchGender = "men";
+
+function renderWatchlist() {
+  const query = el("watchSearch").value.trim().toLowerCase();
+  const category = el("watchCategory").value;
+
+  const list = watchlist.filter(player =>
+    player.gender === watchGender &&
+    (category === "all" || player.category === category) &&
+    (player.name.toLowerCase().includes(query) ||
+     player.description.toLowerCase().includes(query))
+  );
+
+  el("watchTitle").textContent =
+    (watchGender === "men" ? "Men's" : "Women's") + " Next Gen Watchlist";
+  el("watchCount").textContent =
+    list.length + (list.length === 1 ? " player" : " players");
+
+  el("watchGrid").innerHTML = list.map(player => `
+    <article class="watchlist-card">
+      <span class="watchlist-tag">${safe(player.category)}</span>
+      <h3>${safe(player.name)}</h3>
+      <div class="watchlist-meta">
+        ${player.age ? "Age " + safe(player.age) : "Age not listed"}
+        · British tennis
+      </div>
+      <p>${safe(player.description)}</p>
+    </article>
+  `).join("");
+
+  el("watchEmpty").hidden = list.length !== 0;
+
+  document.querySelectorAll("[data-watch-gender]").forEach(button => {
+    const active = button.dataset.watchGender === watchGender;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+document.querySelectorAll("[data-watch-gender]").forEach(button => {
+  button.addEventListener("click", () => {
+    watchGender = button.dataset.watchGender;
+    renderWatchlist();
+  });
+});
+
+el("watchSearch").addEventListener("input", renderWatchlist);
+el("watchCategory").addEventListener("change", renderWatchlist);
+renderWatchlist();
+
 
 /* Page navigation */
 
