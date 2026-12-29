@@ -183,6 +183,7 @@ tbody tr:last-child td {border-bottom:0}
   font-size:.69rem;font-weight:850;white-space:nowrap;
 }
 .atp {background:#e6efff;color:#214f9c}
+.wta {background:#fce8f2;color:#9b245b}
 .challenger {background:#eee9ff;color:#6042a2}
 .itf {background:#e7f7ef;color:#14734b}
 .event {font-weight:750;color:#1c477f;margin-top:6px}
@@ -769,14 +770,27 @@ function eventKey() {
     state.week === "next" ? "nextEvent" : "laterEvent";
 }
 
-function tourLevel(event) {
+function tourLevel(event, gender) {
   if (!event || event === "—") return "—";
+
+  // Grand Slam qualifying is grouped with the relevant tour for display.
+  if (event.includes("Australian Open Qualifying")) {
+    return gender === "women" ? "WTA Tour" : "ATP Tour";
+  }
+
   if (event.startsWith("ATP ")) return "ATP Tour";
-  return "Challenger";
+  if (event.startsWith("WTA ")) return "WTA Tour";
+  if (/^W\d+/.test(event)) return "ITF Women's";
+  if (event.startsWith("Ch")) return "Challenger";
+
+  return "—";
 }
 
 function badgeClass(level) {
-  return level === "ATP Tour" ? "atp" : "challenger";
+  if (level === "ATP Tour") return "atp";
+  if (level === "WTA Tour") return "wta";
+  if (level === "ITF Women's") return "itf";
+  return "challenger";
 }
 
 function filtered() {
@@ -837,7 +851,7 @@ function render() {
 
     const cell = event => {
       if (!event || event === "—") return '<span class="muted">—</span>';
-      const level = tourLevel(event);
+      const level = tourLevel(event, state.gender);
       return '<span class="badge '+badgeClass(level)+'">'+safe(level)+'</span>'+
         '<div class="event">'+safe(event)+'</div>';
     };
@@ -858,7 +872,7 @@ function render() {
       "<tr><th>Player</th><th>World ranking</th><th>Age</th><th>Tour level</th><th>Tournament</th><th>Week</th></tr>";
 
     el("rows").innerHTML = list.map(p => {
-      const level = tourLevel(p[key]);
+      const level = tourLevel(p[key], state.gender);
       return '<tr><td class="player">'+safe(p.name)+'</td>'+
         '<td class="rank">'+safe(p.rank)+'</td>'+
         '<td class="age">'+safe(p.age)+'</td>'+
